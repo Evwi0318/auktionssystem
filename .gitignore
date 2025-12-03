@@ -9,6 +9,8 @@ bin/
 # dotenv files
 .env
 
+*AuktionenDbConnection.txt
+
 # User-specific files
 *.rsuser
 *.suo
