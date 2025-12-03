@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("finalboss-Evwi0318")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f840095d07f55dafa27876841f70bca9f69f671")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+632d7e2b6e9e6b4019a2b912df45e927ad62509e")]
 [assembly: System.Reflection.AssemblyProductAttribute("finalboss-Evwi0318")]
 [assembly: System.Reflection.AssemblyTitleAttribute("finalboss-Evwi0318")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
