@@ -1,7 +1,7 @@
 using System.IO;                  // För att läsa textfil
 using MySql.Data.MySqlClient;     // För MySQL-anslutning
 
-public class DbConnectionFactory
+public class DbConnection
 {
 
     // Läser in databas-anslutningssträngen från textfilen
