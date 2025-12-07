@@ -1,7 +1,40 @@
-﻿class Program
+﻿using System;
+using System.Collections.Generic;
+
+class Program
 {
     public static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+
+        //=============================
+        //DB CONNECTION TESTs
+        //=============================
+
+        // Skapar en DbConnection som vet hur man kopplar upp sig mot databasen
+        DbConnection dbConnection = new DbConnection();
+
+        //Skapar ett Auction repository och skickar in DbConnection
+        AuctionRepository auctionRepository = new AuctionRepository(dbConnection);
+
+        //Anropar Getall för att hämta alla auktioner från databasen
+        List<Auction> auctions = auctionRepository.GetAll();
+
+        //Rubrik som förklarar vad som hämtas
+        System.Console.WriteLine("Alla auktioner i databasen:");
+
+        //Loopar igenom varje auktion och skriver ut id, titel och minimumbid
+        foreach (Auction auction in auctions)
+        {
+            System.Console.WriteLine($"Id: {auction.Id}, Titel: {auction.Title}, Minsta bud: {auction.MinimumBid}kr");
+        }
+
+
+
+
+
+
     }
+
+
+
 }
