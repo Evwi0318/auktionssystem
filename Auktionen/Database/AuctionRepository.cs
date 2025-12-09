@@ -63,6 +63,25 @@ public class AuctionRepository : IAuctionRepository
     }
 
 
+    // Metod för att hämta Alla Aktiva Auktinoer (där isclosed = 0)
+    public List<Auction> GetActiveAuctions()
+    {
+        // SQL som hämtar auktioner som inte är stängda
+        string sql = "SELECT * FROM AUCTION WHERE IsClosed = 0";
+
+
+        // Öppnar anslutning
+        using MySqlConnection connection = _dbConnection.GetConnection();
+
+
+        // Kör SQL och gör om resultatet till en lista med Auction-objekt
+        return connection.Query<Auction>(sql).ToList();
+
+    }
+
+
+
+
 
 
 
