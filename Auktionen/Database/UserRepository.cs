@@ -27,4 +27,15 @@ public class UserRepository : IUserRepository
     }
 
 
+    // Hämtar en användare genom Id
+    public User? GetById(int id)
+    {
+        string sql = "SELECT * FROM User WHERE Id = @Id";
+
+        using MySqlConnection connection = _db.GetConnection();
+        return connection.Query<User>(sql, new { Id = id }).FirstOrDefault();
+        // Returnerar antingen User eller null
+    }
+
+
 }
