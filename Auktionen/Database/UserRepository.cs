@@ -38,4 +38,14 @@ public class UserRepository : IUserRepository
     }
 
 
+    // Hämtar en användare genom användarnamn
+    public User? GetByUsername(string username)
+    {
+        string sql = "SELECT * FROM User WHERE Username = @Username";
+
+        using MySqlConnection connection = _db.GetConnection();
+        return connection.Query<User>(sql, new { Username = username }).FirstOrDefault();
+    }
+
+
 }
