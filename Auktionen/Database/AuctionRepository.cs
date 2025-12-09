@@ -49,6 +49,20 @@ public class AuctionRepository : IAuctionRepository
     }
 
 
+    // Metod för att hämta en specifik auktion via Id
+    public Auction? GetById(int id)
+    {
+        // SQL som hämtar en rad där Id matchar värdet vi skickar in
+        string sql = "SELECT * FROM Auction WHERE Id = @Id";
+
+        // Öppnar anslutning
+        using MySqlConnection connection = _dbConnection.GetConnection();
+
+        // Kör SQL och returnerar antingen ett Auction-objekt eller null
+        return connection.Query<Auction>(sql, new { Id = id }).FirstOrDefault();
+    }
+
+
 
 
 
