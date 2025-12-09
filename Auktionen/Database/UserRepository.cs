@@ -16,4 +16,15 @@ public class UserRepository : IUserRepository
     }
 
 
+    // Lägger till en ny användare i databasen
+    public void Add(User user)
+    {
+        string sql =
+            "INSERT INTO User (Username, Password, Email, CreatedAt) VALUES (@Username, @Password, @Email, @CreatedAt)";
+
+        using MySqlConnection connection = _db.GetConnection();  // Öppnar anslutningen
+        connection.Execute(sql, user);                           // Kör SQL och skickar med user-objektet
+    }
+
+
 }
