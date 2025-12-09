@@ -48,4 +48,14 @@ public class UserRepository : IUserRepository
     }
 
 
+    // Hämtar alla användare
+    public List<User> GetAll()
+    {
+        string sql = "SELECT * FROM User";
+
+        using MySqlConnection connection = _db.GetConnection();
+        return connection.Query<User>(sql).ToList();   // Gör om till lista
+    }
+
+
 }
