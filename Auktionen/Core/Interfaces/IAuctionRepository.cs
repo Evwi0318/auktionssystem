@@ -1,0 +1,16 @@
+
+public interface IAuctionRepository
+{
+    // Lägger till en ny auktion i databasen
+    void Add(Auction auction);
+
+    // Hämtar en specifik auktion genom Id
+    Auction? GetById(int id);
+
+    // Hämtar alla auktioner
+    List<Auction> GetAll();
+
+    // Hämtar alla auktioner där IsClosed = false (Auktionen är Över)
+    List<Auction> GetActiveAuctions();
+}
+
