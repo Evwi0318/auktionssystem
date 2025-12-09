@@ -5,7 +5,7 @@ using MySql.Data.MySqlClient;
 
 
 // Klass som pratar med Auction-tabellen i databasen
-public class AuctionRepository
+public class AuctionRepository : IAuctionRepository
 {
     // Håller vår DbConnection
     private readonly DbConnection _dbConnection;
@@ -31,4 +31,25 @@ public class AuctionRepository
         // Returnerar listan med auktioner
         return auctions;
     }
+
+
+    // Metod för att lägga till en ny auktion i databasen
+    public void Add(Auction auction)
+    {
+        // SQL som lägger till en ny rad i Auction-tabellen
+        string sql =
+            "INSERT INTO Auction (UserId, Title, Description, StartDate, EndDate, MinimumBid, IsClosed) " +
+            "VALUES (@UserId, @Title, @Description, @StartDate, @EndDate, @MinimumBid, @IsClosed)";
+
+        // Öppnar anslutning
+        using MySqlConnection connection = _dbConnection.GetConnection();
+
+        // Kör SQL och skickar med auction-objektet
+        connection.Execute(sql, auction);
+    }
+
+
+
+
+
 }
