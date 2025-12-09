@@ -15,5 +15,16 @@ public class BidRepository : IBidRepository
     }
 
 
+    // Lägger till ett nytt bud
+    public void Add(Bid bid)
+    {
+        string sql = "INSERT INTO Bid (UserId, AuctionId, Amount, BidTime) VALUES (@UserId, @AuctionId, @Amount, @BidTime)";
+
+        using MySqlConnection connection = _db.GetConnection();
+
+        connection.Execute(sql, bid);
+    }
+
+
 }
 
