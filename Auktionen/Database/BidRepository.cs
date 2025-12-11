@@ -37,6 +37,18 @@ public class BidRepository : IBidRepository
     }
 
 
+    // Hämtar högsta budet för en auktion
+    public Bid? GetHighestBid(int auctionId)
+    {
+        string sql = "SELECT * FROM Bid WHERE AuctionId = @AuctionId " +
+                     "ORDER BY Amount DESC LIMIT 1";
+
+        using MySqlConnection connection = _db.GetConnection();
+
+        return connection.Query<Bid>(sql, new { AuctionId = auctionId }).FirstOrDefault();
+    }
+
+
 
 
 }
