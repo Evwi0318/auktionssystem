@@ -36,5 +36,13 @@ public class PaymentRepository : IPaymentRepository
         return connection.Query<Payment>(sql, new { AuctionId = auctionId }).FirstOrDefault();
     }
 
+    // Hämtar alla betalningar
+    public List<Payment> GetAll()
+    {
+        string sql = "SELECT * FROM Payment";
 
+        using MySqlConnection connection = _db.GetConnection();
+
+        return connection.Query<Payment>(sql).ToList();
+    }
 }
