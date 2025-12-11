@@ -48,6 +48,18 @@ public class BidRepository : IBidRepository
         return connection.Query<Bid>(sql, new { AuctionId = auctionId }).FirstOrDefault();
     }
 
+    // Kollar om en user redan har lagt bud på en auktion
+    public bool UserHasBid(int userId, int auctionId)
+    {
+        string sql = "SELECT COUNT(*) FROM Bid WHERE UserId = @UserId AND AuctionId = @AuctionId";
+
+        using MySqlConnection connection = _db.GetConnection();
+
+        int count = connection.ExecuteScalar<int>(sql, new { UserId = userId, AuctionId = auctionId });
+
+        return count > 0;  // Returnerar true om count är större än 0
+    }
+
 
 
 
