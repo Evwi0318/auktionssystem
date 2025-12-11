@@ -26,5 +26,18 @@ public class BidRepository : IBidRepository
     }
 
 
+    // Hämtar alla bud för en specifik auktion
+    public List<Bid> GetBidsByAuction(int auctionId)
+    {
+        string sql = "SELECT * FROM Bid WHERE AuctionId = @AuctionId";
+
+        using MySqlConnection connection = _db.GetConnection();
+
+        return connection.Query<Bid>(sql, new { AuctionId = auctionId }).ToList();
+    }
+
+
+
+
 }
 
