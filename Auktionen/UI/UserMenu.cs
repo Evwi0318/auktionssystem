@@ -16,17 +16,15 @@ public class UserMenu
 
             if (choice == "1")
             {
-                Console.WriteLine("Registrera funktion kommer senare...");
-                Console.ReadLine();
+
             }
             else if (choice == "2")
             {
-                Console.WriteLine("Login funktion kommer senare...");
-                Console.ReadLine();
+
             }
             else if (choice == "0")
             {
-                return;  // Tillbaka till huvudmenyn
+                return;
             }
             else
             {
