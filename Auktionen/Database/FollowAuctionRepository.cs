@@ -15,5 +15,15 @@ public class FollowAuctionRepository : IFollowAuctionRepository
         _db = db;
     }
 
+    // Lägger till en relation där en user följer en auktion
+    public void Follow(int userId, int auctionId)
+    {
+        string sql = "INSERT INTO FollowAuction (UserId, AuctionId) VALUES (@UserId, @AuctionId)";
+
+        using MySqlConnection connection = _db.GetConnection();
+
+        connection.Execute(sql, new { UserId = userId, AuctionId = auctionId });
+    }
+
 
 }
