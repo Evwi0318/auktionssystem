@@ -14,5 +14,17 @@ public class PaymentRepository : IPaymentRepository
         _db = db;
     }
 
+    // Skapar en ny betalning
+    public void Create(Payment payment)
+    {
+        string sql =
+            "INSERT INTO Payment (AuctionId, BuyerId, Amount, PaidAt, IsPaid) " +
+            "VALUES (@AuctionId, @BuyerId, @Amount, @PaidAt, @IsPaid)";
+
+        using MySqlConnection connection = _db.GetConnection();
+
+        connection.Execute(sql, payment);
+    }
+
 
 }
