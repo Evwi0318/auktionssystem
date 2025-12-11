@@ -25,5 +25,13 @@ public class FollowAuctionRepository : IFollowAuctionRepository
         connection.Execute(sql, new { UserId = userId, AuctionId = auctionId });
     }
 
+    // Hämtar alla auktioner som en viss användare följer
+    public List<FollowAuction> GetFollowedAuctions(int userId)
+    {
+        string sql = "SELECT * FROM FollowAuction WHERE UserId = @UserId";
 
+        using MySqlConnection connection = _db.GetConnection();
+
+        return connection.Query<FollowAuction>(sql, new { UserId = userId }).ToList();
+    }
 }
