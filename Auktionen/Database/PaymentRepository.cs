@@ -26,5 +26,15 @@ public class PaymentRepository : IPaymentRepository
         connection.Execute(sql, payment);
     }
 
+    // Hämtar betalningen för en auktion
+    public Payment? GetByAuctionId(int auctionId)
+    {
+        string sql = "SELECT * FROM Payment WHERE AuctionId = @AuctionId";
+
+        using MySqlConnection connection = _db.GetConnection();
+
+        return connection.Query<Payment>(sql, new { AuctionId = auctionId }).FirstOrDefault();
+    }
+
 
 }
