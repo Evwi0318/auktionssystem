@@ -21,6 +21,7 @@ public class UserMenu
             Console.WriteLine("=== ANVÄNDAR-MENY ===");
             Console.WriteLine("1. Registrera användare");
             Console.WriteLine("2. Logga in");
+            Console.WriteLine("3. Visa alla användare");
             Console.WriteLine("0. Tillbaka");
             Console.Write("Välj ett alternativ: ");
 
@@ -34,6 +35,11 @@ public class UserMenu
             else if (choice == "2")
             {
                 LoginUser();
+
+            }
+            else if (choice == "3")
+            {
+                ShowUsers();
 
             }
             else if (choice == "0")
@@ -93,6 +99,23 @@ public class UserMenu
             Console.WriteLine("Inloggad som " + user.Username);
         }
 
+        Console.ReadLine(); // Pausar
+    }
+
+
+    // Metod som visar alla användare i databasen
+    private void ShowUsers()
+    {
+        // Hämtar alla användare från UserService
+        var allUsers = _userService.GetAllUsers();
+
+        // Loopar igenom listan och skriver ut varje användare
+        foreach (var user in allUsers)
+        {
+            Console.WriteLine($"{user.Id} - {user.Username} - {user.Email}");
+        }
+
+        Console.WriteLine("Tryck Enter...");
         Console.ReadLine(); // Pausar
     }
 }
