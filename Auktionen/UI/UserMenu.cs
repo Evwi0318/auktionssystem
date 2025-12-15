@@ -28,6 +28,7 @@ public class UserMenu
 
             if (choice == "1")
             {
+                RegisterUser();
 
             }
             else if (choice == "2")
