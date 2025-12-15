@@ -1,6 +1,18 @@
 
 public class UserMenu
 {
+
+    // Service som hanterar regler/logik för användare
+    private readonly UserService _userService;
+
+    // Konstruktorn – körs när UserMenu skapas
+    // Här skapar vi UserService och ger den ett UserRepository som pratar med databasen
+    public UserMenu()
+    {
+        _userService = new UserService(new UserRepository(new DbConnection()));
+    }
+
+
     public void Show()
     {
         while (true)
