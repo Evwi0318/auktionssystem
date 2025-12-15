@@ -6,57 +6,66 @@ public class MainMenu
     // Visar menyn i en loop så användaren kan välja flera saker
     public void Show()
     {
-
-        Console.Clear();  // Rensar skärmen
-        Console.WriteLine("=== AUKTIONEN ===");
-        Console.WriteLine("1. Användare");
-        Console.WriteLine("2. Auktioner");
-        Console.WriteLine("3. Följa Auktioner");
-        Console.WriteLine("4. Bud");
-        Console.WriteLine("5. Betalningar");
-        Console.WriteLine("0. Avsluta");
-        Console.Write("Välj ett alternativ: ");
-
-        string choice = Console.ReadLine();  // Läser användarens val
-
-        if (choice == "1")
+        while (true)
         {
-            //Metod för användar menyn här
+            Console.Clear();  // Rensar skärmen
+            Console.WriteLine("=== AUKTIONEN ===");
+            Console.WriteLine("1. Användare");
+            Console.WriteLine("2. Auktioner");
+            Console.WriteLine("3. Följa Auktioner");
+            Console.WriteLine("4. Bud");
+            Console.WriteLine("5. Betalningar");
+            Console.WriteLine("0. Avsluta");
+            Console.Write("Välj ett alternativ: ");
 
-        }
-        else if (choice == "2")
-        {
-            //Metod för Auktioner menyn här
+            string choice = Console.ReadLine();  // Läser användarens val
 
+            if (choice == "1")
+            {
+                UserMenu usermenu = new UserMenu();
+                usermenu.Show();
 
-        }
-        else if (choice == "3")
-        {
-            //Metod för Auktioner menyn här
-
-
-        }
-        else if (choice == "4")
-        {
-            //Metod för Auktioner menyn här
-
-
-        }
-        else if (choice == "5")
-        {
-            //Metod för Auktioner menyn här
+            }
+            else if (choice == "2")
+            {
+                AuctionMenu auctionmenu = new AuctionMenu();
+                auctionmenu.Show();
 
 
-        }
-        else if (choice == "0")
-        {
-            //Metod för Avsluta menyn här
+            }
+            else if (choice == "3")
+            {
+                FollowAuctionMenu followMenu = new FollowAuctionMenu();
+                followMenu.Show();
 
-        }
-        else
-        {
-            Console.WriteLine("Felaktigt val, tryck Enter...");
-            Console.ReadLine();
+
+            }
+            else if (choice == "4")
+            {
+                BidMenu bidMenu = new BidMenu();
+                bidMenu.Show();
+
+
+            }
+            else if (choice == "5")
+            {
+                PaymentMenu paymentMenu = new PaymentMenu();
+                paymentMenu.Show();
+
+
+            }
+            else if (choice == "0")
+            {
+                return;
+
+            }
+            else
+            {
+                Console.WriteLine("Felaktigt val, tryck Enter...");
+                Console.ReadLine();
+
+            }
+
         }
 
     }
