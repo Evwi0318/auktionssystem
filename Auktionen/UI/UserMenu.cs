@@ -33,6 +33,7 @@ public class UserMenu
             }
             else if (choice == "2")
             {
+                LoginUser();
 
             }
             else if (choice == "0")
@@ -65,5 +66,33 @@ public class UserMenu
 
         Console.WriteLine("Användare skapad! Tryck Enter...");
         Console.ReadLine(); // Pausar så användaren hinner läsa
+    }
+
+
+    // Metod som loggar in användaren
+    private void LoginUser()
+    {
+        Console.Write("Användarnamn: ");
+        string username = Console.ReadLine();
+
+        Console.Write("Lösenord: ");
+        string password = Console.ReadLine();
+
+        // Försöker logga in via UserService
+        var user = _userService.Login(username, password);
+
+        if (user == null)
+        {
+            Console.WriteLine("Fel användarnamn eller lösenord!");
+        }
+        else
+        {
+            // Sparar den inloggade användaren så resten av programmet vet vem som är inloggad
+            LoginCheck.CurrentUser = user;
+
+            Console.WriteLine("Inloggad som " + user.Username);
+        }
+
+        Console.ReadLine(); // Pausar
     }
 }
