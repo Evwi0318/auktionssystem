@@ -23,8 +23,26 @@ public class UserService
             CreatedAt = DateTime.Now
         };
 
-        // Skickar user-objektet till databasen
+        // Skickar user objektet till databasen
         _userRepository.Add(user);
+    }
+
+    // Metod för att logga in användare
+    public User? Login(string username, string password)
+    {
+        // Hämtar användare från databasen baserat på username
+        var user = _userRepository.GetByUsername(username);
+
+        // Om användaren inte finns returnera null
+        if (user == null)
+            return null;
+
+        // Om lösenordet inte matchar  returnera null
+        if (user.Password != password)
+            return null;
+
+        // Annars har vi lyckats logga in
+        return user;
     }
 
 
