@@ -45,4 +45,24 @@ public class UserMenu
             }
         }
     }
+
+
+    // Metod som registrerar en ny användare
+    private void RegisterUser()
+    {
+        Console.Write("Användarnamn: ");
+        string username = Console.ReadLine();
+
+        Console.Write("Lösenord: ");
+        string password = Console.ReadLine();
+
+        Console.Write("Email: ");
+        string email = Console.ReadLine();
+
+        // Skickar informationen till UserService som sedan använder UserRepository
+        _userService.Register(username, password, email);
+
+        Console.WriteLine("Användare skapad! Tryck Enter...");
+        Console.ReadLine(); // Pausar så användaren hinner läsa
+    }
 }
