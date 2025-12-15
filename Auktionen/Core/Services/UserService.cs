@@ -46,4 +46,11 @@ public class UserService
     }
 
 
+    // Metod för att hämta alla användare
+    public List<User> GetAllUsers()
+    {
+        return _userRepository.GetAll();
+    }
+
+
 }
