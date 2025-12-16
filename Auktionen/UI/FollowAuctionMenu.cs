@@ -3,6 +3,19 @@ using System;
 // Meny för allt som har med att följa auktioner att göra
 public class FollowAuctionMenu
 {
+
+    // Service som hanterar logiken för att följa auktioner
+    private readonly FollowAuctionService _followAuctionService;
+
+    // Konstruktor som tar emot FollowAuctionService
+    public FollowAuctionMenu(FollowAuctionService followAuctionService)
+    {
+        // Sparar servicen så den kan användas i hela klassen
+        _followAuctionService = followAuctionService;
+    }
+
+
+
     // Visar menyn i en loop
     public void Show()
     {
@@ -19,6 +32,7 @@ public class FollowAuctionMenu
 
             if (choice == "1")
             {
+                FollowAuction();
 
             }
             else if (choice == "2")
@@ -35,5 +49,29 @@ public class FollowAuctionMenu
                 Console.ReadLine(); // Pausar
             }
         }
+    }
+
+
+
+    // Metod för att följa en auktion
+    private void FollowAuction()
+    {
+        // Kontrollerar att någon är inloggad
+        if (LoginCheck.CurrentUser == null)
+        {
+            Console.WriteLine("Du måste vara inloggad för att följa auktioner.");
+            Console.ReadLine();
+            return;
+        }
+
+        // Frågar efter AuctionId
+        Console.Write("Ange AuctionId att följa: ");
+        int auctionId = int.Parse(Console.ReadLine());
+
+        // Anropar service för att följa auktionen
+        _followAuctionService.FollowAuction(LoginCheck.CurrentUser.Id, auctionId);
+
+        Console.WriteLine("Auktionen följs nu.");
+        Console.ReadLine();
     }
 }
