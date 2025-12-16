@@ -23,6 +23,14 @@ public class AuctionService
         return _auctionRepository.GetAll();
     }
 
+    // Hämtar alla aktiva auktioner
+    public List<Auction> GetActiveAuctions()
+    {
+        return _auctionRepository.GetActiveAuctions();
+    }
+
+
+
 
 
 

@@ -36,6 +36,7 @@ public class AuctionMenu
             }
             else if (choice == "2")
             {
+                ShowActiveAuctions();
 
 
             }
@@ -94,6 +95,24 @@ public class AuctionMenu
         foreach (var auction in auctions)
         {
             Console.WriteLine($"{auction.Id} - {auction.Title} (Min bud: {auction.MinimumBid} kr)");
+        }
+
+        Console.WriteLine("\nTryck Enter...");
+        Console.ReadLine();
+    }
+
+
+    // Visar alla aktiva (ej stängda) auktioner
+    private void ShowActiveAuctions()
+    {
+        List<Auction> auctions = _auctionService.GetActiveAuctions();
+
+        Console.Clear();
+        Console.WriteLine("Aktiva auktioner:\n");
+
+        foreach (var auction in auctions)
+        {
+            Console.WriteLine($"{auction.Id} - {auction.Title}");
         }
 
         Console.WriteLine("\nTryck Enter...");
