@@ -80,6 +80,18 @@ public class AuctionRepository : IAuctionRepository
     }
 
 
+    // Hämtar alla auktioner som skapats av en viss användare
+    public List<Auction> GetByUserId(int userId)
+    {
+        string sql = "SELECT * FROM Auction WHERE UserId = @UserId";
+
+        using MySqlConnection connection = _dbConnection.GetConnection();
+
+        return connection.Query<Auction>(sql, new { UserId = userId }).ToList();
+    }
+
+
+
 
 
 
