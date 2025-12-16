@@ -3,6 +3,15 @@ using System;
 // Klass som visar huvudmenyn för användaren
 public class MainMenu
 {
+    // Service för att följa auktioner
+    private readonly FollowAuctionService _followAuctionService;
+
+    // Konstruktor för MainMenu
+    public MainMenu(FollowAuctionService followAuctionService)
+    {
+        _followAuctionService = followAuctionService;
+    }
+
     // Visar menyn i en loop så användaren kan välja flera saker
     public void Show()
     {
@@ -35,8 +44,10 @@ public class MainMenu
             }
             else if (choice == "3")
             {
-                FollowAuctionMenu followMenu = new FollowAuctionMenu();
+                FollowAuctionMenu followMenu = new FollowAuctionMenu(_followAuctionService);
+
                 followMenu.Show();
+
 
 
             }
