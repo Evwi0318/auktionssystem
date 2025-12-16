@@ -3,6 +3,16 @@ using System;
 // Meny för allt som har med auktioner att göra
 public class AuctionMenu
 {
+
+    // Service som hanterar regler/logik för användare
+    private readonly AuctionService _auctionService;
+
+    // Konstruktorn – körs när UserMenu skapas
+    // Här skapar vi UserService och ger den ett UserRepository som pratar med databasen
+    public AuctionMenu()
+    {
+        _auctionService = new AuctionService(new AuctionRepository(new DbConnection()));
+    }
     public void Show()
     {
         while (true)
@@ -12,6 +22,7 @@ public class AuctionMenu
             Console.WriteLine("1. Visa alla auktioner");
             Console.WriteLine("2. Visa aktiva auktioner");
             Console.WriteLine("3. Skapa auktion");
+            Console.WriteLine("4. Visa mina auktioner");
             Console.WriteLine("0. Tillbaka");
             Console.Write("Välj ett alternativ: ");
 
@@ -31,6 +42,11 @@ public class AuctionMenu
             {
 
             }
+            else if (choice == "4")
+            {
+                ShowMyAuctions();
+
+            }
             else if (choice == "0")
             {
                 return;
@@ -42,4 +58,27 @@ public class AuctionMenu
             }
         }
     }
+
+
+
+    // Visar alla auktioner som den inloggade användaren har skapat
+    private void ShowMyAuctions()
+    {
+        if (LoginCheck.CurrentUser == null)
+        {
+            Console.WriteLine("Du måste vara inloggad.");
+            Console.ReadLine();
+            return;
+        }
+
+        var auctions = _auctionService.GetAuctionsCreatedByUser(LoginCheck.CurrentUser.Id);
+
+        foreach (var auction in auctions)
+        {
+            Console.WriteLine($"{auction.Id} - {auction.Title}");
+        }
+
+        Console.ReadLine();
+    }
+
 }
