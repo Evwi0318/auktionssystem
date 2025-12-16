@@ -12,5 +12,9 @@ public interface IAuctionRepository
 
     // Hämtar alla auktioner där IsClosed = false (Auktionen är Över)
     List<Auction> GetActiveAuctions();
+
+    // Hämtar alla auktioner skapade av en viss användare
+    List<Auction> GetByUserId(int userId);
+
 }
 
