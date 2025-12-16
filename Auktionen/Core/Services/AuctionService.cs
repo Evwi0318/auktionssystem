@@ -17,6 +17,13 @@ public class AuctionService
         return _auctionRepository.GetByUserId(userId);
     }
 
+    // Hämtar alla auktioner
+    public List<Auction> GetAllAuctions()
+    {
+        return _auctionRepository.GetAll();
+    }
+
+
 
 
 }

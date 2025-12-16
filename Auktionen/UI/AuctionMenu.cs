@@ -30,6 +30,7 @@ public class AuctionMenu
 
             if (choice == "1")
             {
+                ShowAllAuctions();
 
 
             }
@@ -80,5 +81,25 @@ public class AuctionMenu
 
         Console.ReadLine();
     }
+
+
+    // Visar alla auktioner i databasen
+    private void ShowAllAuctions()
+    {
+        List<Auction> auctions = _auctionService.GetAllAuctions();
+
+        Console.Clear();
+        Console.WriteLine("Alla auktioner:\n");
+
+        foreach (var auction in auctions)
+        {
+            Console.WriteLine($"{auction.Id} - {auction.Title} (Min bud: {auction.MinimumBid} kr)");
+        }
+
+        Console.WriteLine("\nTryck Enter...");
+        Console.ReadLine();
+    }
+
+
 
 }
