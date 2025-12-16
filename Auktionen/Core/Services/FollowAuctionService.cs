@@ -11,4 +11,14 @@ public class FollowAuctionService
     }
 
 
+    // Följer en auktion (sparar UserId + AuctionId)
+    public void FollowAuction(int userId, int auctionId)
+    {
+        _followAuctionRepository.Follow(userId, auctionId);
+    }
+
+
+
+
+
 }
