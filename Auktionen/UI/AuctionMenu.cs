@@ -42,6 +42,7 @@ public class AuctionMenu
             }
             else if (choice == "3")
             {
+                CreateAuction();
 
             }
             else if (choice == "4")
@@ -116,6 +117,39 @@ public class AuctionMenu
         }
 
         Console.WriteLine("\nTryck Enter...");
+        Console.ReadLine();
+    }
+
+
+    // Skapar en ny auktion (kräver inloggning)
+    private void CreateAuction()
+    {
+        // Kontroll: måste vara inloggad
+        if (LoginCheck.CurrentUser == null)
+        {
+            Console.WriteLine("Du måste vara inloggad för att skapa en auktion.");
+            Console.ReadLine();
+            return;
+        }
+
+        Console.Write("Titel: ");
+        string title = Console.ReadLine();
+
+        Console.Write("Beskrivning: ");
+        string description = Console.ReadLine();
+
+        Console.Write("Minimibud: ");
+        int minimumBid = int.Parse(Console.ReadLine());
+
+        // Skapar auktionen via service
+        _auctionService.CreateAuction(
+            LoginCheck.CurrentUser.Id,
+            title,
+            description,
+            minimumBid
+        );
+
+        Console.WriteLine("Auktion skapad!");
         Console.ReadLine();
     }
 

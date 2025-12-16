@@ -30,6 +30,24 @@ public class AuctionService
     }
 
 
+    // Skapar en ny auktion
+    public void CreateAuction(int userId, string title, string description, int minimumBid)
+    {
+        var auction = new Auction
+        {
+            UserId = userId,
+            Title = title,
+            Description = description,
+            StartDate = DateTime.Today,
+            EndDate = DateTime.Today.AddDays(7),
+            MinimumBid = minimumBid,
+            IsClosed = false
+        };
+
+        _auctionRepository.Add(auction);
+    }
+
+
 
 
 
