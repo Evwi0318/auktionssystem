@@ -67,7 +67,7 @@ public class AuctionRepository : IAuctionRepository
     public List<Auction> GetActiveAuctions()
     {
         // SQL som hämtar auktioner som inte är stängda
-        string sql = "SELECT * FROM AUCTION WHERE IsClosed = 0";
+        string sql = "SELECT * FROM Auction WHERE IsClosed = 0";
 
 
         // Öppnar anslutning
