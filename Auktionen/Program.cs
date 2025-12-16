@@ -35,10 +35,21 @@ class Program
         // ============================
 
         // Skapar Huvud menyn här i program.cs
-        MainMenu menu = new MainMenu();
+        // Skapar databaskoppling
+        DbConnection dbConnection = new DbConnection();
 
+        // Skapar repository för följa auktioner
+        FollowAuctionRepository followAuctionRepository =
+            new FollowAuctionRepository(dbConnection);
 
-        //Startar huvudmenyn
+        // Skapar service för följa auktioner
+        FollowAuctionService followAuctionService =
+            new FollowAuctionService(followAuctionRepository);
+
+        // Skapar huvudmenyn och skickar in servicen
+        MainMenu menu = new MainMenu(followAuctionService);
+
+        // Startar huvudmenyn
         menu.Show();
 
 
