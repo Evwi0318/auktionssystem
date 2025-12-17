@@ -607,6 +607,7 @@ public class BidMenu
         Console.WriteLine($"Auktion ID: {selectedAuction.Id}");
         Console.WriteLine($"Auktion: {selectedAuction.Title}");
         Console.WriteLine($"Beskrivning: {selectedAuction.Description}");
+        Console.WriteLine($"Minsta bud: {selectedAuction.MinimumBid} kr");
         Console.WriteLine($"Publicerad: {selectedAuction.StartDate:yyyy-MM-dd HH:mm}");
         Console.WriteLine($"Slutar: {selectedAuction.EndDate:yyyy-MM-dd HH:mm}");
         // Skriver ut en tom rad för att separera
