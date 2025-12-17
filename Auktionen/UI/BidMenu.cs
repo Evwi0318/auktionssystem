@@ -1,4 +1,5 @@
-using System;
+using System;                       // Behövs för Console och grundläggande typer
+using System.Collections.Generic;   // Behövs för List<Auction> och List<Bid>
 
 // Meny för allt som har med budgivning att göra
 public class BidMenu
@@ -98,6 +99,19 @@ public class BidMenu
             return;
         }
 
-        
+        // Hämtar alla aktiva auktioner som det går att lägga bud på
+        List<Auction> activeAuctions = _auctionService.GetActiveAuctions();
+
+        // Kontrollerar om det finns några aktiva auktioner överhuvudtaget
+        if (activeAuctions.Count == 0)
+        {
+            // Informerar användaren om att det inte finns något att bjuda på
+            Console.WriteLine("Det finns inga aktiva auktioner att lägga bud på just nu.");
+            // Väntar på Enter innan vi går tillbaka
+            Console.ReadLine();
+            // Avslutar metoden om inga aktiva auktioner hittas
+            return;
+        }
+
     }
 }
