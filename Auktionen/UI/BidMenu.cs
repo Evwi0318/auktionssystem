@@ -314,5 +314,44 @@ public class BidMenu
             return;
         }
 
+        // Skriver ut rubrik för vyn
+        Console.WriteLine("=== VISA HÖGSTA BUD ===");
+
+        // Visar inloggningsstatus under rubriken
+        if (LoginCheck.CurrentUser != null)
+        {
+            // Visar vilket användarnamn som är inloggat
+            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+        }
+        else
+        {
+            // Visar att ingen är inloggad
+            Console.WriteLine("Ej inloggad");
+        }
+        // Skriver ut en tom rad för att skapa mellanrum
+        Console.WriteLine();
+
+        // Loopar igenom alla auktioner och visar dem snyggt
+        foreach (Auction auction in allAuctions)
+        {
+            // Beräknar skillnaden i dagar mellan slutdatum och nuvarande tid
+            int daysLeft = (int)Math.Ceiling((auction.EndDate - DateTime.Now).TotalDays);
+            // Ser till att vi aldrig visar negativa dagar (om auktionen redan är stängd)
+            if (daysLeft < 0) daysLeft = 0;
+
+            // Skriver ut Id och titel på auktionen
+            Console.WriteLine($"ID: {auction.Id} | {auction.Title}");
+            // Skriver ut beskrivningen av auktionen
+            Console.WriteLine($"Beskrivning | {auction.Description}");
+            // Skriver ut minsta bud som auktionen accepterar
+            Console.WriteLine($"MinstaBud  | {auction.MinimumBid} kr");
+            // Skriver ut när auktionen publicerades
+            Console.WriteLine($"Publicerad | {auction.StartDate:yyyy-MM-dd HH:mm}");
+            // Skriver ut när auktionen slutar och hur många dagar som är kvar
+            Console.WriteLine($"Slutar     | {auction.EndDate:yyyy-MM-dd HH:mm} (Dagar kvar: {daysLeft})");
+            // Skriver ut en tom rad för att separera auktionerna visuellt
+            Console.WriteLine();
+        }
+
     }
 }
