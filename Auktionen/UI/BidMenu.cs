@@ -1,5 +1,6 @@
 using System;                       // Behövs för Console och grundläggande typer
 using System.Collections.Generic;   // Behövs för List<Auction> och List<Bid>
+using System.Linq;                  // Behövs för OrderByDescending
 
 // Meny för allt som har med budgivning att göra
 public class BidMenu
@@ -569,6 +570,65 @@ public class BidMenu
             // Om vi inte hittade någon auktion med det angivna Id:t
             Console.WriteLine("Det finns ingen auktion med det Id:t. Försök igen.");
         }
+
+        // Rensar skärmen för att visa resultatet tydligt
+        Console.Clear();
+
+        // Hämtar alla bud för den valda auktionen
+        List<Bid> bids = _bidService.GetBidsByAuction(selectedAuction.Id);
+
+        // Skriver ut rubrik för resultatet
+        Console.WriteLine("=== BUDHISTORIK ===");
+
+        // Visar inloggningsstatus under rubriken
+        if (LoginCheck.CurrentUser != null)
+        {
+            // Visar vilket användarnamn som är inloggat
+            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+        }
+        else
+        {
+            // Visar att ingen är inloggad
+            Console.WriteLine("Ej inloggad");
+        }
+        // Skriver ut en tom rad för att skapa mellanrum
+        Console.WriteLine();
+
+        // Skriver ut information om den valda auktionen
+        Console.WriteLine($"Auktion: {selectedAuction.Title}");
+        Console.WriteLine($"Auktion ID: {selectedAuction.Id}");
+        // Skriver ut en tom rad för att separera
+        Console.WriteLine();
+
+        // Om det inte finns några bud
+        if (bids.Count == 0)
+        {
+            // Informerar att det inte finns några bud
+            Console.WriteLine("Det finns inga bud på den här auktionen ännu.");
+        }
+        else
+        {
+            // Visar alla bud sorterade från högsta till lägsta
+            // Sorterar listan så att högsta budet kommer först
+            List<Bid> sortedBids = bids.OrderByDescending(b => b.Amount).ToList();
+
+            // Loopar igenom alla bud och visar dem snyggt
+            foreach (Bid bid in sortedBids)
+            {
+                // Skriver ut budbeloppet
+                Console.WriteLine($"Bud: {bid.Amount} kr");
+                // Skriver ut när budet lades
+                Console.WriteLine($"Tid: {bid.BidTime:yyyy-MM-dd HH:mm}");
+                // Skriver ut en tom rad för att separera buden visuellt
+                Console.WriteLine();
+            }
+        }
+
+        // Skriver ut en tom rad för tydlighet
+        Console.WriteLine();
+        // Väntar på att användaren trycker Enter innan vi går tillbaka till menyn
+        Console.WriteLine("Tryck Enter för att gå tillbaka...");
+        Console.ReadLine();
 
     }
 }
