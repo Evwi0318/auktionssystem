@@ -8,13 +8,19 @@ public class MainMenu
 
     private readonly AuctionService _auctionService;
 
+    // Service för att hantera notiser
+    private readonly NotificationService? _notificationService;
+
     // Konstruktor för MainMenu
-    public MainMenu(FollowAuctionService followAuctionService, AuctionService auctionService)
+    public MainMenu(FollowAuctionService followAuctionService, AuctionService auctionService, NotificationService? notificationService = null)
     {
         _followAuctionService = followAuctionService;
 
         // Sparar AuctionService
         _auctionService = auctionService;
+        
+        // Sparar NotificationService om det finns
+        _notificationService = notificationService;
     }
 
     // Visar menyn i en loop så användaren kan välja flera saker
@@ -36,6 +42,20 @@ public class MainMenu
             }
             Console.WriteLine();
             
+            // Visar antal notiser om användaren är inloggad
+            if (LoginCheck.CurrentUser != null && _notificationService != null)
+            {
+                // Räknar antalet notiser för den inloggade användaren
+                int notificationCount = _notificationService.GetNotificationCount(LoginCheck.CurrentUser.Id);
+                
+                // Om det finns notiser, visa antalet
+                if (notificationCount > 0)
+                {
+                    // Skriver ut antalet notiser
+                    Console.WriteLine($"N. NOTISER ({notificationCount})");
+                }
+            }
+            
             Console.WriteLine("1. Användare");
             Console.WriteLine("2. Auktioner");
             Console.WriteLine("3. Följa Auktioner");
@@ -47,7 +67,14 @@ public class MainMenu
             // Läser användarens val, om användaren bara trycker Enter får vi en tom sträng
             string choice = Console.ReadLine() ?? string.Empty;  // Läser användarens val
 
-            if (choice == "1")
+            // Kontrollerar om användaren valde notiser (N eller n)
+            if ((choice.ToLower() == "n") && LoginCheck.CurrentUser != null)
+            {
+                // Öppnar NotificationMenu
+                NotificationMenu notificationMenu = new NotificationMenu();
+                notificationMenu.Show();
+            }
+            else if (choice == "1")
             {
                 UserMenu usermenu = new UserMenu();
                 usermenu.Show();
