@@ -52,5 +52,12 @@ public class UserService
         return _userRepository.GetAll();
     }
 
+    // Metod för att hämta en användare genom Id
+    public User? GetById(int id)
+    {
+        // Anropar repositoryt som hämtar användaren från databasen
+        return _userRepository.GetById(id);
+    }
+
 
 }
