@@ -43,7 +43,7 @@ public class FollowAuctionMenu
             }
             else if (choice == "2")
             {
-
+                ShowFollowedAuctions();
             }
             else if (choice == "0")
             {
@@ -99,6 +99,62 @@ public class FollowAuctionMenu
         _followAuctionService.FollowAuction(LoginCheck.CurrentUser.Id, auctionId);
 
         Console.WriteLine("Auktionen följs nu.");
+        Console.ReadLine();
+    }
+
+
+    // Metod för att visa alla auktioner som den inloggade användaren följer
+    private void ShowFollowedAuctions()
+    {
+        // Kontrollerar att någon är inloggad
+        if (LoginCheck.CurrentUser == null)
+        {
+            Console.WriteLine("Du måste vara inloggad för att visa följda auktioner.");
+            Console.ReadLine();
+            return;
+        }
+
+        // Hämtar alla relationer där den inloggade användaren följer auktioner
+        List<FollowAuction> followedRelations =
+            _followAuctionService.GetFollowedAuctionsForUser(LoginCheck.CurrentUser.Id);
+
+        // Kontrollerar om användaren följer några auktioner
+        if (followedRelations.Count == 0)
+        {
+            Console.WriteLine("Du följer inga auktioner just nu.");
+            Console.ReadLine();
+            return;
+        }
+
+        // Hämtar alla auktioner så vi kan matcha mot AuctionId i FollowAuction
+        List<Auction> allAuctions = _auctionService.GetAllAuctions();
+
+        Console.WriteLine("=== DINA FÖLJDA AUKTIONER ===");
+
+        // Loopar igenom alla följda relationer och letar upp motsvarande auktion
+        foreach (FollowAuction relation in followedRelations)
+        {
+            Auction matchingAuction = null;
+
+            // Letar upp den auktion som har samma Id som relationens AuctionId
+            foreach (Auction auction in allAuctions)
+            {
+                if (auction.Id == relation.AuctionId)
+                {
+                    matchingAuction = auction;
+                    break;
+                }
+            }
+
+            // Om vi hittar en matchande auktion så skriver vi ut den på samma sätt
+            // som i FollowAuction-metoden för aktiva auktioner
+            if (matchingAuction != null)
+            {
+                Console.WriteLine(
+                    $"Id: {matchingAuction.Id} | {matchingAuction.Title} | Minsta bud: {matchingAuction.MinimumBid} kr");
+            }
+        }
+
         Console.ReadLine();
     }
 }
