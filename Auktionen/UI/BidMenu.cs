@@ -407,5 +407,55 @@ public class BidMenu
             Console.WriteLine("Det finns ingen auktion med det Id:t. Försök igen.");
         }
 
+        // Rensar skärmen för att visa resultatet tydligt
+        Console.Clear();
+
+        // Hämtar det högsta budet för den valda auktionen (kan vara null om inga bud finns)
+        Bid? highestBid = _bidService.GetHighestBid(selectedAuction.Id);
+
+        // Skriver ut rubrik för resultatet
+        Console.WriteLine("=== HÖGSTA BUD ===");
+
+        // Visar inloggningsstatus under rubriken
+        if (LoginCheck.CurrentUser != null)
+        {
+            // Visar vilket användarnamn som är inloggat
+            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+        }
+        else
+        {
+            // Visar att ingen är inloggad
+            Console.WriteLine("Ej inloggad");
+        }
+        // Skriver ut en tom rad för att skapa mellanrum
+        Console.WriteLine();
+
+        // Skriver ut information om den valda auktionen
+        Console.WriteLine($"Auktion: {selectedAuction.Title}");
+        Console.WriteLine($"Auktion ID: {selectedAuction.Id}");
+        // Skriver ut en tom rad för att separera
+        Console.WriteLine();
+
+        // Om det inte finns något bud ännu
+        if (highestBid == null)
+        {
+            // Informerar att det inte finns några bud
+            Console.WriteLine("Det finns inga bud på den här auktionen ännu.");
+            // Visar vilket minsta bud som gäller
+            Console.WriteLine($"Minsta bud är: {selectedAuction.MinimumBid} kr");
+        }
+        else
+        {
+            // Visar högsta budet snyggt
+            Console.WriteLine($"Högsta bud: {highestBid.Amount} kr");
+            Console.WriteLine($"Bud lades: {highestBid.BidTime:yyyy-MM-dd HH:mm}");
+        }
+
+        // Skriver ut en tom rad för tydlighet
+        Console.WriteLine();
+        // Väntar på att användaren trycker Enter innan vi går tillbaka till menyn
+        Console.WriteLine("Tryck Enter för att gå tillbaka...");
+        Console.ReadLine();
+
     }
 }
