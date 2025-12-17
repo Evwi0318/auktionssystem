@@ -294,6 +294,9 @@ public class BidMenu
 
     }
 
+
+    
+
     // Metod som visar högsta budet för en vald auktion
     private void ShowHighestBid()
     {
@@ -351,6 +354,57 @@ public class BidMenu
             Console.WriteLine($"Slutar     | {auction.EndDate:yyyy-MM-dd HH:mm} (Dagar kvar: {daysLeft})");
             // Skriver ut en tom rad för att separera auktionerna visuellt
             Console.WriteLine();
+        }
+
+        // Variabel som kommer hålla Id för auktionen användaren vill se högsta bud för
+        int auctionId;
+        // Variabel som kommer hålla referensen till den valda auktionen
+        Auction selectedAuction = null;
+
+        // Loop som körs tills användaren har skrivit in ett giltigt AuctionId
+        while (true)
+        {
+            // Ber användaren skriva in Id för auktionen som de vill se högsta bud för
+            Console.Write("Ange AuctionId att visa högsta bud för: ");
+            // Läser in text från användaren (eller tom sträng om det blir null)
+            string input = Console.ReadLine() ?? string.Empty;
+
+            // Försöker göra om texten till ett heltal
+            if (!int.TryParse(input, out auctionId))
+            {
+                // Om konverteringen misslyckas informerar vi användaren
+                Console.WriteLine("Ogiltigt värde. Skriv in ett heltal för AuctionId.");
+                // Går vidare till nästa varv i loopen
+                continue;
+            }
+
+            // Sätter en bool som markerar om vi hittat en matchande auktion
+            bool found = false;
+
+            // Går igenom alla auktioner
+            foreach (Auction auction in allAuctions)
+            {
+                // Kontrollerar om auktionens Id matchar det som användaren skrev in
+                if (auction.Id == auctionId)
+                {
+                    // Sparar referensen till den valda auktionen
+                    selectedAuction = auction;
+                    // Markerar att vi hittat en auktion
+                    found = true;
+                    // Avbryter loopen eftersom vi inte behöver leta mer
+                    break;
+                }
+            }
+
+            // Om vi hittade en auktion med det Id:t
+            if (found && selectedAuction != null)
+            {
+                // Avbryter while-loopen eftersom vi nu har en giltig auktion
+                break;
+            }
+
+            // Om vi inte hittade någon auktion med det angivna Id:t
+            Console.WriteLine("Det finns ingen auktion med det Id:t. Försök igen.");
         }
 
     }
