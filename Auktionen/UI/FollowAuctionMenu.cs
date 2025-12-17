@@ -86,8 +86,17 @@ public class FollowAuctionMenu
         Console.WriteLine("=== AKTIVA AUKTIONER ===");
         foreach (Auction auction in activeAuctions)
         {
-            Console.WriteLine(
-                $"Id: {auction.Id} | {auction.Title} | Minsta bud: {auction.MinimumBid} kr");
+            // Räknar ut hur många dagar som är kvar tills auktionen slutar
+            int daysLeft = (int)Math.Ceiling((auction.EndDate - DateTime.Now).TotalDays);
+            if (daysLeft < 0) daysLeft = 0; // Visar aldrig negativa dagar
+
+            // Skriver ut information rad för rad så det blir lättläst
+            Console.WriteLine($"ID: {auction.Id} | {auction.Title}");
+            Console.WriteLine($"Beskrivning | {auction.Description}");
+            Console.WriteLine($"MinstaBud  | {auction.MinimumBid} kr");
+            Console.WriteLine($"Publicerad | {auction.StartDate:yyyy-MM-dd HH:mm}");
+            Console.WriteLine($"Slutar     | {auction.EndDate:yyyy-MM-dd HH:mm} (Dagar kvar: {daysLeft})");
+            Console.WriteLine(); // Tom rad mellan auktioner
         }
 
 
@@ -150,8 +159,17 @@ public class FollowAuctionMenu
             // som i FollowAuction-metoden för aktiva auktioner
             if (matchingAuction != null)
             {
-                Console.WriteLine(
-                    $"Id: {matchingAuction.Id} | {matchingAuction.Title} | Minsta bud: {matchingAuction.MinimumBid} kr");
+                // Räknar ut hur många dagar som är kvar tills auktionen slutar
+                int daysLeft = (int)Math.Ceiling((matchingAuction.EndDate - DateTime.Now).TotalDays);
+                if (daysLeft < 0) daysLeft = 0; // Visar aldrig negativa dagar
+
+                // Skriver ut information rad för rad så det blir lättläst
+                Console.WriteLine($"ID: {matchingAuction.Id} | {matchingAuction.Title}");
+                Console.WriteLine($"Beskrivning | {matchingAuction.Description}");
+                Console.WriteLine($"MinstaBud  | {matchingAuction.MinimumBid} kr");
+                Console.WriteLine($"Publicerad | {matchingAuction.StartDate:yyyy-MM-dd HH:mm}");
+                Console.WriteLine($"Slutar     | {matchingAuction.EndDate:yyyy-MM-dd HH:mm} (Dagar kvar: {daysLeft})");
+                Console.WriteLine(); // Tom rad mellan auktioner
             }
         }
 

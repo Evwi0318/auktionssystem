@@ -78,7 +78,17 @@ public class AuctionMenu
 
         foreach (var auction in auctions)
         {
-            Console.WriteLine($"{auction.Id} - {auction.Title}");
+            // Räknar ut hur många dagar som är kvar tills auktionen slutar
+            int daysLeft = (int)Math.Ceiling((auction.EndDate - DateTime.Now).TotalDays);
+            if (daysLeft < 0) daysLeft = 0; // Visar aldrig negativa dagar
+
+            // Skriver ut information rad för rad så det blir lättläst
+            Console.WriteLine($"ID: {auction.Id} | {auction.Title}");
+            Console.WriteLine($"Beskrivning | {auction.Description}");
+            Console.WriteLine($"MinstaBud  | {auction.MinimumBid} kr");
+            Console.WriteLine($"Publicerad | {auction.StartDate:yyyy-MM-dd HH:mm}");
+            Console.WriteLine($"Slutar     | {auction.EndDate:yyyy-MM-dd HH:mm} (Dagar kvar: {daysLeft})");
+            Console.WriteLine(); // Tom rad mellan auktioner
         }
 
         Console.ReadLine();
@@ -95,7 +105,17 @@ public class AuctionMenu
 
         foreach (var auction in auctions)
         {
-            Console.WriteLine($"Id: {auction.Id} - {auction.Title} (Min bud: {auction.MinimumBid} kr)");
+            // Räknar ut hur många dagar som är kvar tills auktionen slutar
+            int daysLeft = (int)Math.Ceiling((auction.EndDate - DateTime.Now).TotalDays);
+            if (daysLeft < 0) daysLeft = 0; // Visar aldrig negativa dagar
+
+            // Skriver ut information rad för rad så det blir lättläst
+            Console.WriteLine($"ID: {auction.Id} | {auction.Title}");
+            Console.WriteLine($"Beskrivning | {auction.Description}");
+            Console.WriteLine($"MinstaBud  | {auction.MinimumBid} kr");
+            Console.WriteLine($"Publicerad | {auction.StartDate:yyyy-MM-dd HH:mm}");
+            Console.WriteLine($"Slutar     | {auction.EndDate:yyyy-MM-dd HH:mm} (Dagar kvar: {daysLeft})");
+            Console.WriteLine(); // Tom rad mellan auktioner
         }
 
         Console.WriteLine("\nTryck Enter...");
@@ -113,10 +133,17 @@ public class AuctionMenu
 
         foreach (var auction in auctions)
         {
-            // Skriver ut på samma sätt som i FollowAuction-metoden:
-            // Id: 1 | Namn på objektet | Minsta bud: 100 kr
-            Console.WriteLine(
-                $"Id: {auction.Id} | {auction.Title} | Minsta bud: {auction.MinimumBid} kr");
+            // Räknar ut hur många dagar som är kvar tills auktionen slutar
+            int daysLeft = (int)Math.Ceiling((auction.EndDate - DateTime.Now).TotalDays);
+            if (daysLeft < 0) daysLeft = 0; // Visar aldrig negativa dagar
+
+            // Skriver ut information rad för rad så det blir lättläst
+            Console.WriteLine($"ID: {auction.Id} | {auction.Title}");
+            Console.WriteLine($"Beskrivning | {auction.Description}");
+            Console.WriteLine($"MinstaBud  | {auction.MinimumBid} kr");
+            Console.WriteLine($"Publicerad | {auction.StartDate:yyyy-MM-dd HH:mm}");
+            Console.WriteLine($"Slutar     | {auction.EndDate:yyyy-MM-dd HH:mm} (Dagar kvar: {daysLeft})");
+            Console.WriteLine(); // Tom rad mellan auktioner
         }
 
         Console.WriteLine("\nTryck Enter...");
