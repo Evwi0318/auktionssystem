@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;   // Behövs för List<Bid>
 
 // Service som innehåller regler för budgivning
 public class BidService
@@ -37,6 +38,16 @@ public class BidService
 
         // Returnerar det högsta budet (eller null om det inte finns några bud)
         return highestBid;
+    }
+
+    // Metod som hämtar alla bud för en viss auktion
+    public List<Bid> GetBidsByAuction(int auctionId)
+    {
+        // Anropar repositoryt som hämtar alla bud kopplade till auktionen
+        List<Bid> bids = _bidRepository.GetBidsByAuction(auctionId);
+
+        // Returnerar listan med alla bud (kan vara tom om inga bud finns)
+        return bids;
     }
 }
 
