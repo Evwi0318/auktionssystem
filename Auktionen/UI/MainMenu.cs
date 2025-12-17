@@ -6,10 +6,15 @@ public class MainMenu
     // Service för att följa auktioner
     private readonly FollowAuctionService _followAuctionService;
 
+    private readonly AuctionService _auctionService;
+
     // Konstruktor för MainMenu
-    public MainMenu(FollowAuctionService followAuctionService)
+    public MainMenu(FollowAuctionService followAuctionService, AuctionService auctionService)
     {
         _followAuctionService = followAuctionService;
+
+        // Sparar AuctionService
+        _auctionService = auctionService;
     }
 
     // Visar menyn i en loop så användaren kan välja flera saker
@@ -44,7 +49,7 @@ public class MainMenu
             }
             else if (choice == "3")
             {
-                FollowAuctionMenu followMenu = new FollowAuctionMenu(_followAuctionService);
+                FollowAuctionMenu followMenu = new FollowAuctionMenu(_followAuctionService, _auctionService);
 
                 followMenu.Show();
 
