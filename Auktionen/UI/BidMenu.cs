@@ -10,6 +10,18 @@ public class BidMenu
         {
             Console.Clear(); // Rensar skärmen
             Console.WriteLine("=== BUD-MENY ===");
+            
+            // Visar inloggningsstatus under rubriken
+            if (LoginCheck.CurrentUser != null)
+            {
+                Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+            }
+            else
+            {
+                Console.WriteLine("Ej inloggad");
+            }
+            Console.WriteLine();
+            
             Console.WriteLine("1. Lägg bud");
             Console.WriteLine("2. Visa budhistorik för auktion");
             Console.WriteLine("3. Visa högsta bud");

@@ -29,6 +29,18 @@ public class FollowAuctionMenu
         {
             Console.Clear(); // Rensar skärmen
             Console.WriteLine("=== FÖLJ AUKTIONER ===");
+            
+            // Visar inloggningsstatus under rubriken
+            if (LoginCheck.CurrentUser != null)
+            {
+                Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+            }
+            else
+            {
+                Console.WriteLine("Ej inloggad");
+            }
+            Console.WriteLine();
+            
             Console.WriteLine("1. Följ en auktion");
             Console.WriteLine("2. Visa mina följda auktioner");
             Console.WriteLine("0. Tillbaka");
@@ -85,6 +97,18 @@ public class FollowAuctionMenu
 
         // Visar alla aktiva auktioner
         Console.WriteLine("=== AKTIVA AUKTIONER ===");
+        
+        // Visar inloggningsstatus under rubriken
+        if (LoginCheck.CurrentUser != null)
+        {
+            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+        }
+        else
+        {
+            Console.WriteLine("Ej inloggad");
+        }
+        Console.WriteLine();
+        
         foreach (Auction auction in activeAuctions)
         {
             // Räknar ut hur många dagar som är kvar tills auktionen slutar
@@ -153,6 +177,17 @@ public class FollowAuctionMenu
         List<Auction> allAuctions = _auctionService.GetAllAuctions();
 
         Console.WriteLine("=== DINA FÖLJDA AUKTIONER ===");
+        
+        // Visar inloggningsstatus under rubriken
+        if (LoginCheck.CurrentUser != null)
+        {
+            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+        }
+        else
+        {
+            Console.WriteLine("Ej inloggad");
+        }
+        Console.WriteLine();
 
         // Loopar igenom alla följda relationer och letar upp motsvarande auktion
         foreach (FollowAuction relation in followedRelations)

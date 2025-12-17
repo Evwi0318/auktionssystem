@@ -10,6 +10,18 @@ public class PaymentMenu
         {
             Console.Clear(); // Rensar skärmen
             Console.WriteLine("=== BETALNINGS-MENY ===");
+            
+            // Visar inloggningsstatus under rubriken
+            if (LoginCheck.CurrentUser != null)
+            {
+                Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+            }
+            else
+            {
+                Console.WriteLine("Ej inloggad");
+            }
+            Console.WriteLine();
+            
             Console.WriteLine("1. Skapa betalning för vinnande bud");
             Console.WriteLine("2. Visa betalning för auktion");
             Console.WriteLine("3. Markera betalning som betald");

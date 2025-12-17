@@ -19,6 +19,18 @@ public class AuctionMenu
         {
             Console.Clear();
             Console.WriteLine("=== AUKTIONS-MENY ===");
+            
+            // Visar inloggningsstatus under rubriken
+            if (LoginCheck.CurrentUser != null)
+            {
+                Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+            }
+            else
+            {
+                Console.WriteLine("Ej inloggad");
+            }
+            Console.WriteLine();
+            
             Console.WriteLine("1. Visa alla auktioner");
             Console.WriteLine("2. Visa aktiva auktioner");
             Console.WriteLine("3. Skapa auktion");
@@ -102,7 +114,18 @@ public class AuctionMenu
         List<Auction> auctions = _auctionService.GetAllAuctions();
 
         Console.Clear();
-        Console.WriteLine("Alla auktioner:\n");
+        Console.WriteLine("Alla auktioner:");
+        
+        // Visar inloggningsstatus under rubriken
+        if (LoginCheck.CurrentUser != null)
+        {
+            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+        }
+        else
+        {
+            Console.WriteLine("Ej inloggad");
+        }
+        Console.WriteLine();
 
         foreach (var auction in auctions)
         {
@@ -130,7 +153,18 @@ public class AuctionMenu
         List<Auction> auctions = _auctionService.GetActiveAuctions();
 
         Console.Clear();
-        Console.WriteLine("Aktiva auktioner:\n");
+        Console.WriteLine("Aktiva auktioner:");
+        
+        // Visar inloggningsstatus under rubriken
+        if (LoginCheck.CurrentUser != null)
+        {
+            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+        }
+        else
+        {
+            Console.WriteLine("Ej inloggad");
+        }
+        Console.WriteLine();
 
         foreach (var auction in auctions)
         {

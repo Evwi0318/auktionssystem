@@ -19,6 +19,18 @@ public class UserMenu
         {
             Console.Clear();
             Console.WriteLine("=== ANVÄNDAR-MENY ===");
+            
+            // Visar inloggningsstatus under rubriken
+            if (LoginCheck.CurrentUser != null)
+            {
+                Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+            }
+            else
+            {
+                Console.WriteLine("Ej inloggad");
+            }
+            Console.WriteLine();
+            
             Console.WriteLine("1. Registrera användare");
             Console.WriteLine("2. Logga in");
             Console.WriteLine("3. Visa alla användare");

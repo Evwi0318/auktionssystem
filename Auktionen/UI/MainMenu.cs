@@ -24,6 +24,18 @@ public class MainMenu
         {
             Console.Clear();  // Rensar skärmen
             Console.WriteLine("=== AUKTIONEN ===");
+            
+            // Visar inloggningsstatus under rubriken
+            if (LoginCheck.CurrentUser != null)
+            {
+                Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+            }
+            else
+            {
+                Console.WriteLine("Ej inloggad");
+            }
+            Console.WriteLine();
+            
             Console.WriteLine("1. Användare");
             Console.WriteLine("2. Auktioner");
             Console.WriteLine("3. Följa Auktioner");
