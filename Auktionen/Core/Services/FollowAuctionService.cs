@@ -1,4 +1,4 @@
-
+using System.Collections.Generic;
 
 // Service för att följa auktioner
 public class FollowAuctionService
@@ -18,7 +18,12 @@ public class FollowAuctionService
     }
 
 
-
+    // Hämtar alla poster där en användare följer auktioner
+    // (Används av menyn för att kunna visa vilka auktioner en användare följer)
+    public List<FollowAuction> GetFollowedAuctionsForUser(int userId)
+    {
+        return _followAuctionRepository.GetFollowedAuctions(userId);
+    }
 
 
 }
