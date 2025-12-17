@@ -28,5 +28,15 @@ public class BidService
         // Skickar budet till repositoryt som sparar det i databasen
         _bidRepository.Add(bid);
     }
+
+    // Metod som hämtar det högsta budet för en viss auktion
+    public Bid? GetHighestBid(int auctionId)
+    {
+        // Anropar repositoryt som letar upp det högsta budet i databasen
+        Bid? highestBid = _bidRepository.GetHighestBid(auctionId);
+
+        // Returnerar det högsta budet (eller null om det inte finns några bud)
+        return highestBid;
+    }
 }
 
