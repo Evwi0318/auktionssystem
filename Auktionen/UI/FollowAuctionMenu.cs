@@ -7,11 +7,17 @@ public class FollowAuctionMenu
     // Service som hanterar logiken för att följa auktioner
     private readonly FollowAuctionService _followAuctionService;
 
+
+    private readonly AuctionService _auctionService;
+
     // Konstruktor som tar emot FollowAuctionService
-    public FollowAuctionMenu(FollowAuctionService followAuctionService)
+    public FollowAuctionMenu(FollowAuctionService followAuctionService, AuctionService auctionService)
     {
         // Sparar servicen så den kan användas i hela klassen
         _followAuctionService = followAuctionService;
+
+        // Sparar AuctionService
+        _auctionService = auctionService;
     }
 
 
@@ -63,6 +69,27 @@ public class FollowAuctionMenu
             Console.ReadLine();
             return;
         }
+
+
+        // Hämtar alla aktiva auktioner
+        List<Auction> activeAuctions = _auctionService.GetActiveAuctions();
+
+        // Kontrollerar om det finns några aktiva auktioner
+        if (activeAuctions.Count == 0)
+        {
+            Console.WriteLine("Det finns inga aktiva auktioner just nu.");
+            Console.ReadLine();
+            return;
+        }
+
+        // Visar alla aktiva auktioner
+        Console.WriteLine("=== AKTIVA AUKTIONER ===");
+        foreach (Auction auction in activeAuctions)
+        {
+            Console.WriteLine(
+                $"Id: {auction.Id} | {auction.Title} | Minsta bud: {auction.MinimumBid} kr");
+        }
+
 
         // Frågar efter AuctionId
         Console.Write("Ange AuctionId att följa: ");
