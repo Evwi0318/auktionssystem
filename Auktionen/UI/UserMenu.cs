@@ -25,7 +25,8 @@ public class UserMenu
             Console.WriteLine("0. Tillbaka");
             Console.Write("Välj ett alternativ: ");
 
-            string choice = Console.ReadLine();
+            // Läser användarens val, om användaren bara trycker Enter får vi en tom sträng
+            string choice = Console.ReadLine() ?? string.Empty;
 
             if (choice == "1")
             {
@@ -58,14 +59,44 @@ public class UserMenu
     // Metod som registrerar en ny användare
     private void RegisterUser()
     {
-        Console.Write("Användarnamn: ");
-        string username = Console.ReadLine();
+        // Läser in användarnamn och ser till att det inte är tomt
+        string username;
+        do
+        {
+            Console.Write("Användarnamn: ");
+            username = Console.ReadLine() ?? string.Empty;
 
-        Console.Write("Lösenord: ");
-        string password = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                Console.WriteLine("Användarnamn får inte vara tomt. Försök igen.");
+            }
+        } while (string.IsNullOrWhiteSpace(username));
 
-        Console.Write("Email: ");
-        string email = Console.ReadLine();
+        // Läser in lösenord och ser till att det inte är tomt
+        string password;
+        do
+        {
+            Console.Write("Lösenord: ");
+            password = Console.ReadLine() ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                Console.WriteLine("Lösenord får inte vara tomt. Försök igen.");
+            }
+        } while (string.IsNullOrWhiteSpace(password));
+
+        // Läser in email och ser till att det inte är tomt
+        string email;
+        do
+        {
+            Console.Write("Email: ");
+            email = Console.ReadLine() ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                Console.WriteLine("Email får inte vara tom. Försök igen.");
+            }
+        } while (string.IsNullOrWhiteSpace(email));
 
         // Skickar informationen till UserService som sedan använder UserRepository
         _userService.Register(username, password, email);
@@ -78,11 +109,31 @@ public class UserMenu
     // Metod som loggar in användaren
     private void LoginUser()
     {
-        Console.Write("Användarnamn: ");
-        string username = Console.ReadLine();
+        // Läser in användarnamn och ser till att det inte är tomt
+        string username;
+        do
+        {
+            Console.Write("Användarnamn: ");
+            username = Console.ReadLine() ?? string.Empty;
 
-        Console.Write("Lösenord: ");
-        string password = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                Console.WriteLine("Användarnamn får inte vara tomt. Försök igen.");
+            }
+        } while (string.IsNullOrWhiteSpace(username));
+
+        // Läser in lösenord och ser till att det inte är tomt
+        string password;
+        do
+        {
+            Console.Write("Lösenord: ");
+            password = Console.ReadLine() ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                Console.WriteLine("Lösenord får inte vara tomt. Försök igen.");
+            }
+        } while (string.IsNullOrWhiteSpace(password));
 
         // Försöker logga in via UserService
         var user = _userService.Login(username, password);

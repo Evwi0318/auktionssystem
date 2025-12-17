@@ -16,7 +16,8 @@ public class PaymentMenu
             Console.WriteLine("0. Tillbaka");
             Console.Write("Välj ett alternativ: ");
 
-            string choice = Console.ReadLine(); // Läser input
+            // Läser input, om användaren bara trycker Enter får vi en tom sträng
+            string choice = Console.ReadLine() ?? string.Empty; // Läser input
 
             if (choice == "1")
             {

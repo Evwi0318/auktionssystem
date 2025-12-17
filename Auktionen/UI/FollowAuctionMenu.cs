@@ -34,7 +34,8 @@ public class FollowAuctionMenu
             Console.WriteLine("0. Tillbaka");
             Console.Write("Välj ett alternativ: ");
 
-            string choice = Console.ReadLine(); // Läser användarens val
+            // Läser användarens val, om användaren bara trycker Enter får vi en tom sträng
+            string choice = Console.ReadLine() ?? string.Empty; // Läser användarens val
 
             if (choice == "1")
             {
@@ -101,8 +102,21 @@ public class FollowAuctionMenu
 
 
         // Frågar efter AuctionId
-        Console.Write("Ange AuctionId att följa: ");
-        int auctionId = int.Parse(Console.ReadLine());
+        int auctionId;
+        while (true)
+        {
+            Console.Write("Ange AuctionId att följa: ");
+            string input = Console.ReadLine() ?? string.Empty;
+
+            if (!int.TryParse(input, out auctionId) || auctionId <= 0)
+            {
+                Console.WriteLine("Ogiltigt AuctionId. Skriv in ett positivt heltal.");
+            }
+            else
+            {
+                break; // Vi har ett giltigt värde
+            }
+        }
 
         // Anropar service för att följa auktionen
         _followAuctionService.FollowAuction(LoginCheck.CurrentUser.Id, auctionId);

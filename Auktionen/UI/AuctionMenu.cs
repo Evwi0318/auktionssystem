@@ -26,7 +26,8 @@ public class AuctionMenu
             Console.WriteLine("0. Tillbaka");
             Console.Write("Välj ett alternativ: ");
 
-            string choice = Console.ReadLine();
+            // Läser användarens val, om användaren bara trycker Enter får vi en tom sträng
+            string choice = Console.ReadLine() ?? string.Empty;
 
             if (choice == "1")
             {
@@ -162,14 +163,48 @@ public class AuctionMenu
             return;
         }
 
-        Console.Write("Titel: ");
-        string title = Console.ReadLine();
+        // Läser in titel och ser till att den inte är tom
+        string title;
+        do
+        {
+            Console.Write("Titel: ");
+            title = Console.ReadLine() ?? string.Empty;
 
-        Console.Write("Beskrivning: ");
-        string description = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                Console.WriteLine("Titel får inte vara tom. Försök igen.");
+            }
+        } while (string.IsNullOrWhiteSpace(title));
 
-        Console.Write("Minimibud: ");
-        int minimumBid = int.Parse(Console.ReadLine());
+        // Läser in beskrivning och ser till att den inte är tom
+        string description;
+        do
+        {
+            Console.Write("Beskrivning: ");
+            description = Console.ReadLine() ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(description))
+            {
+                Console.WriteLine("Beskrivning får inte vara tom. Försök igen.");
+            }
+        } while (string.IsNullOrWhiteSpace(description));
+
+        // Läser in minimibud och använder TryParse för att undvika fel
+        int minimumBid;
+        while (true)
+        {
+            Console.Write("Minimibud: ");
+            string input = Console.ReadLine() ?? string.Empty;
+
+            if (!int.TryParse(input, out minimumBid) || minimumBid <= 0)
+            {
+                Console.WriteLine("Ogiltigt minimibud. Skriv in ett positivt heltal.");
+            }
+            else
+            {
+                break; // Vi har ett giltigt värde
+            }
+        }
 
         // Skapar auktionen via service
         _auctionService.CreateAuction(

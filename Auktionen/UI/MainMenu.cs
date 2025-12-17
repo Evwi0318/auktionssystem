@@ -32,7 +32,8 @@ public class MainMenu
             Console.WriteLine("0. Avsluta");
             Console.Write("Välj ett alternativ: ");
 
-            string choice = Console.ReadLine();  // Läser användarens val
+            // Läser användarens val, om användaren bara trycker Enter får vi en tom sträng
+            string choice = Console.ReadLine() ?? string.Empty;  // Läser användarens val
 
             if (choice == "1")
             {
