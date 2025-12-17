@@ -466,5 +466,19 @@ public class BidMenu
         // Rensar skärmen så vi får en tydlig vy
         Console.Clear();
 
+        // Hämtar alla auktioner från databasen
+        List<Auction> allAuctions = _auctionService.GetAllAuctions();
+
+        // Kontrollerar om det finns några auktioner överhuvudtaget
+        if (allAuctions.Count == 0)
+        {
+            // Informerar användaren om att det inte finns några auktioner
+            Console.WriteLine("Det finns inga auktioner i systemet.");
+            // Väntar på Enter innan vi går tillbaka
+            Console.ReadLine();
+            // Avslutar metoden om inga auktioner hittas
+            return;
+        }
+
     }
 }
