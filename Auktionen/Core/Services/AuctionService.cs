@@ -29,6 +29,12 @@ public class AuctionService
         return _auctionRepository.GetActiveAuctions();
     }
 
+    // Hämtar en auktion genom Id
+    public Auction? GetAuctionById(int id)
+    {
+        // Anropar repositoryt som hämtar auktionen från databasen
+        return _auctionRepository.GetById(id);
+    }
 
     // Skapar en ny auktion
     public void CreateAuction(int userId, string title, string description, int minimumBid)
