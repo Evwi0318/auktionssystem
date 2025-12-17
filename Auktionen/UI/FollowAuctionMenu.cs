@@ -83,6 +83,8 @@ public class FollowAuctionMenu
             return;
         }
 
+        // Rensar skärmen när användaren valt att följa en auktion
+        Console.Clear();
 
         // Hämtar alla aktiva auktioner
         List<Auction> activeAuctions = _auctionService.GetActiveAuctions();
@@ -176,6 +178,7 @@ public class FollowAuctionMenu
         // Hämtar alla auktioner så vi kan matcha mot AuctionId i FollowAuction
         List<Auction> allAuctions = _auctionService.GetAllAuctions();
 
+       Console.Clear();
         Console.WriteLine("=== DINA FÖLJDA AUKTIONER ===");
         
         // Visar inloggningsstatus under rubriken

@@ -71,6 +71,9 @@ public class UserMenu
     // Metod som registrerar en ny användare
     private void RegisterUser()
     {
+        // Rensar skärmen när användaren valt att registrera sig
+        Console.Clear();
+
         // Läser in användarnamn och ser till att det inte är tomt
         string username;
         do
@@ -121,6 +124,9 @@ public class UserMenu
     // Metod som loggar in användaren
     private void LoginUser()
     {
+        // Rensar skärmen när användaren valt att logga in
+        Console.Clear();
+
         // Läser in användarnamn och ser till att det inte är tomt
         string username;
         do
@@ -169,6 +175,9 @@ public class UserMenu
     // Metod som visar alla användare i databasen
     private void ShowUsers()
     {
+        // Rensar skärmen när användaren valt att visa alla användare
+        Console.Clear();
+
         // Hämtar alla användare från UserService
         var allUsers = _userService.GetAllUsers();
 

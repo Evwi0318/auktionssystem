@@ -87,6 +87,9 @@ public class AuctionMenu
             return;
         }
 
+        // Rensar skärmen när användaren valt att visa sina auktioner
+        Console.Clear();
+
         var auctions = _auctionService.GetAuctionsCreatedByUser(LoginCheck.CurrentUser.Id);
 
         foreach (var auction in auctions)
