@@ -1,3 +1,5 @@
+using System;
+
 // Service som innehåller regler för budgivning
 public class BidService
 {
@@ -11,7 +13,20 @@ public class BidService
         _bidRepository = bidRepository;
     }
 
-   
-}
+    // Metod som skapar och sparar ett nytt bud
+    public void PlaceBid(int userId, int auctionId, int amount)
+    {
+        // Skapar ett nytt Bid-objekt som representerar budet användaren lägger
+        Bid bid = new Bid
+        {
+            UserId = userId,           // Sätter vilken användare som lägger budet
+            AuctionId = auctionId,     // Sätter vilken auktion budet gäller
+            Amount = amount,           // Sätter hur mycket användaren bjuder
+            BidTime = DateTime.Now     // Sätter tiden då budet lades till nuvarande tid
+        };
 
+        // Skickar budet till repositoryt som sparar det i databasen
+        _bidRepository.Add(bid);
+    }
+}
 
