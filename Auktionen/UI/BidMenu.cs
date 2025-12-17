@@ -3,6 +3,31 @@ using System;
 // Meny för allt som har med budgivning att göra
 public class BidMenu
 {
+    // Service som håller reglerna för budgivning
+    private readonly BidService _bidService;
+
+    // Service som hämtar information om auktioner
+    private readonly AuctionService _auctionService;
+
+    // Konstruktorn – körs när BidMenu skapas
+    public BidMenu()
+    {
+        // Skapar en ny databaskoppling
+        DbConnection dbConnection = new DbConnection();
+
+        // Skapar ett BidRepository och skickar in databaskopplingen
+        BidRepository bidRepository = new BidRepository(dbConnection);
+
+        // Skapar BidService och skickar in BidRepository
+        _bidService = new BidService(bidRepository);
+
+        // Skapar ett AuctionRepository för att kunna hämta auktioner
+        AuctionRepository auctionRepository = new AuctionRepository(dbConnection);
+
+        // Skapar AuctionService och skickar in AuctionRepository
+        _auctionService = new AuctionService(auctionRepository);
+    }
+
     // Visar menyn i en loop
     public void Show()
     {
