@@ -239,5 +239,57 @@ public class BidMenu
             Console.WriteLine("Du har redan det högsta budet på den här auktionen.");
         }
 
+        // Sätter minsta tillåtna bud till auktionens MinimumBid som start
+        int minimumAllowedBid = selectedAuction.MinimumBid;
+
+        // Om det finns ett högsta bud och det är högre än MinimumBid
+        if (highestBid != null && highestBid.Amount >= minimumAllowedBid)
+        {
+            // Sätter minsta tillåtna bud till ett steg över högsta budet
+            minimumAllowedBid = highestBid.Amount + 1;
+        }
+
+        // Variabel som kommer hålla användarens budbelopp
+        int bidAmount;
+
+        // Loop som ser till att användaren skriver in ett giltigt bud
+        while (true)
+        {
+            // Ber användaren skriva in sitt bud och visar minsta tillåtna belopp
+            Console.Write($"Ange ditt bud (minst {minimumAllowedBid} kr): ");
+            // Läser in text från användaren
+            string input = Console.ReadLine() ?? string.Empty;
+
+            // Försöker göra om texten till ett heltal
+            if (!int.TryParse(input, out bidAmount))
+            {
+                // Meddelar att inmatningen inte var ett giltigt tal
+                Console.WriteLine("Ogiltigt värde. Skriv in ett heltal.");
+                // Fortsätter loopen för att be om ett nytt värde
+                continue;
+            }
+
+            // Kontrollerar att budet inte är lägre än minsta tillåtna bud
+            if (bidAmount < minimumAllowedBid)
+            {
+                // Meddelar att budet är för lågt
+                Console.WriteLine("Budet är för lågt. Försök igen med ett högre belopp.");
+                // Fortsätter loopen för att be om ett nytt värde
+                continue;
+            }
+
+            // Om vi kommer hit har vi ett giltigt budbelopp
+            break;
+        }
+
+        // Anropar BidService för att spara budet i databasen
+        _bidService.PlaceBid(LoginCheck.CurrentUser.Id, selectedAuction.Id, bidAmount);
+
+        // Bekräftar för användaren att budet har registrerats
+        Console.WriteLine($"Ditt bud på {bidAmount} kr har registrerats.");
+
+        // Väntar på att användaren trycker Enter innan vi går tillbaka till menyn
+        Console.ReadLine();
+
     }
 }
