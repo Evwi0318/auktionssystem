@@ -58,7 +58,8 @@ public class BidMenu
 
             if (choice == "1")
             {
-
+                // Anropar metoden som hanterar att lägga ett bud
+                PlaceBid();
             }
             else if (choice == "2")
             {
@@ -78,5 +79,25 @@ public class BidMenu
                 Console.ReadLine(); // Pausar
             }
         }
+    }
+
+    // Metod som låter användaren starta budgivning på en auktion
+    private void PlaceBid()
+    {
+        // Rensar skärmen så vi får en tydlig vy för budgivning
+        Console.Clear();
+
+        // Kontrollerar att någon användare är inloggad innan vi tillåter bud
+        if (LoginCheck.CurrentUser == null)
+        {
+            // Meddelar användaren att inloggning krävs för att lägga bud
+            Console.WriteLine("Du måste vara inloggad för att lägga bud.");
+            // Väntar på att användaren trycker Enter så att meddelandet hinner läsas
+            Console.ReadLine();
+            // Avslutar metoden om ingen är inloggad
+            return;
+        }
+
+        
     }
 }
