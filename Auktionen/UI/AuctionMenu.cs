@@ -95,7 +95,7 @@ public class AuctionMenu
 
         foreach (var auction in auctions)
         {
-            Console.WriteLine($"{auction.Id} - {auction.Title} (Min bud: {auction.MinimumBid} kr)");
+            Console.WriteLine($"Id: {auction.Id} - {auction.Title} (Min bud: {auction.MinimumBid} kr)");
         }
 
         Console.WriteLine("\nTryck Enter...");
