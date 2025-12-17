@@ -11,6 +11,9 @@ public class BidMenu
     // Service som hämtar information om auktioner
     private readonly AuctionService _auctionService;
 
+    // Service som hämtar information om användare
+    private readonly UserService _userService;
+
     // Konstruktorn – körs när BidMenu skapas
     public BidMenu()
     {
@@ -28,6 +31,12 @@ public class BidMenu
 
         // Skapar AuctionService och skickar in AuctionRepository
         _auctionService = new AuctionService(auctionRepository);
+
+        // Skapar ett UserRepository för att kunna hämta användare
+        UserRepository userRepository = new UserRepository(dbConnection);
+
+        // Skapar UserService och skickar in UserRepository
+        _userService = new UserService(userRepository);
     }
 
     // Visar menyn i en loop
@@ -615,6 +624,21 @@ public class BidMenu
             // Loopar igenom alla bud och visar dem snyggt
             foreach (Bid bid in sortedBids)
             {
+                // Hämtar användaren som la budet baserat på UserId
+                User? bidder = _userService.GetById(bid.UserId);
+
+                // Om användaren hittades, visa användarnamnet
+                if (bidder != null)
+                {
+                    // Skriver ut användarnamnet på den som la budet
+                    Console.WriteLine(bidder.Username);
+                }
+                else
+                {
+                    // Om användaren inte hittades, visa ett meddelande
+                    Console.WriteLine("Okänd användare");
+                }
+
                 // Skriver ut budbeloppet
                 Console.WriteLine($"Bud: {bid.Amount} kr");
                 // Skriver ut när budet lades
