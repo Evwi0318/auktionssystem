@@ -113,5 +113,22 @@ public class BidMenu
             return;
         }
 
+        // Skriver ut rubrik för budgivningsvyn
+        Console.WriteLine("=== AKTIVA AUKTIONER FÖR BUD ===");
+
+        // Visar inloggningsstatus under rubriken
+        if (LoginCheck.CurrentUser != null)
+        {
+            // Visar vilket användarnamn som är inloggat
+            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+        }
+        else
+        {
+            // Visar att ingen är inloggad (ska egentligen inte hända här eftersom vi kollade ovan)
+            Console.WriteLine("Ej inloggad");
+        }
+        // Skriver ut en tom rad för att skapa mellanrum
+        Console.WriteLine();
+
     }
 }
