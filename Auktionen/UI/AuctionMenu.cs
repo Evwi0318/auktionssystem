@@ -113,7 +113,10 @@ public class AuctionMenu
 
         foreach (var auction in auctions)
         {
-            Console.WriteLine($"{auction.Id} - {auction.Title}");
+            // Skriver ut på samma sätt som i FollowAuction-metoden:
+            // Id: 1 | Namn på objektet | Minsta bud: 100 kr
+            Console.WriteLine(
+                $"Id: {auction.Id} | {auction.Title} | Minsta bud: {auction.MinimumBid} kr");
         }
 
         Console.WriteLine("\nTryck Enter...");
