@@ -52,8 +52,20 @@ class Program
         AuctionService auctionService =
             new AuctionService(auctionRepository);
 
+        // Skapar repository för användare
+        UserRepository userRepository = new UserRepository(dbConnection);
+
+        // Skapar UserService
+        UserService userService = new UserService(userRepository);
+
+        // Skapar repository för notiser
+        NotificationRepository notificationRepository = new NotificationRepository(dbConnection);
+
+        // Skapar NotificationService och skickar in NotificationRepository och UserService
+        NotificationService notificationService = new NotificationService(notificationRepository, userService);
+
         // Skapar huvudmenyn och skickar in servicen
-        MainMenu menu = new MainMenu(followAuctionService, auctionService);
+        MainMenu menu = new MainMenu(followAuctionService, auctionService, notificationService);
 
         // Startar huvudmenyn
         menu.Show();
