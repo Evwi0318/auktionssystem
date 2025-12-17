@@ -68,7 +68,8 @@ public class BidMenu
             }
             else if (choice == "3")
             {
-
+                // Anropar metoden som visar högsta bud för en auktion
+                ShowHighestBid();
             }
             else if (choice == "0")
             {
