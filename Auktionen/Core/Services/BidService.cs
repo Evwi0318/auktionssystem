@@ -49,5 +49,15 @@ public class BidService
         // Returnerar listan med alla bud (kan vara tom om inga bud finns)
         return bids;
     }
+
+    // Metod som kollar om en viss användare redan har lagt bud på en viss auktion
+    public bool UserHasBid(int userId, int auctionId)
+    {
+        // Anropar repositoryt som kollar i databasen om det finns ett bud
+        bool hasBid = _bidRepository.UserHasBid(userId, auctionId);
+
+        // Returnerar true om användaren har lagt minst ett bud, annars false
+        return hasBid;
+    }
 }
 
