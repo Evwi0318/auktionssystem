@@ -14,6 +14,9 @@ public class BidMenu
     // Service som hämtar information om användare
     private readonly UserService _userService;
 
+    // Service som hanterar notiser
+    private readonly NotificationService? _notificationService;
+
     // Konstruktorn – körs när BidMenu skapas
     public BidMenu()
     {
@@ -22,9 +25,6 @@ public class BidMenu
 
         // Skapar ett BidRepository och skickar in databaskopplingen
         BidRepository bidRepository = new BidRepository(dbConnection);
-
-        // Skapar BidService och skickar in BidRepository
-        _bidService = new BidService(bidRepository);
 
         // Skapar ett AuctionRepository för att kunna hämta auktioner
         AuctionRepository auctionRepository = new AuctionRepository(dbConnection);
@@ -37,6 +37,15 @@ public class BidMenu
 
         // Skapar UserService och skickar in UserRepository
         _userService = new UserService(userRepository);
+
+        // Skapar ett NotificationRepository för att kunna hantera notiser
+        NotificationRepository notificationRepository = new NotificationRepository(dbConnection);
+
+        // Skapar NotificationService och skickar in NotificationRepository och UserService
+        _notificationService = new NotificationService(notificationRepository, _userService);
+
+        // Skapar BidService och skickar in BidRepository, NotificationService och AuctionService
+        _bidService = new BidService(bidRepository, _notificationService, _auctionService);
     }
 
     // Visar menyn i en loop
@@ -296,6 +305,13 @@ public class BidMenu
 
         // Anropar BidService för att spara budet i databasen
         _bidService.PlaceBid(LoginCheck.CurrentUser.Id, selectedAuction.Id, bidAmount);
+        
+        // Tar bort eventuella notiser för denna användare och auktion när de lägger ett nytt bud
+        if (_notificationService != null)
+        {
+            // Tar bort notiser för användaren på denna auktion
+            _notificationService.RemoveNotificationByUserAndAuction(LoginCheck.CurrentUser.Id, selectedAuction.Id);
+        }
 
         // Bekräftar för användaren att budet har registrerats
         Console.WriteLine($"Ditt bud på {bidAmount} kr har registrerats.");
