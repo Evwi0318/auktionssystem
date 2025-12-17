@@ -203,5 +203,41 @@ public class BidMenu
             Console.WriteLine("Det finns ingen aktiv auktion med det Id:t. Försök igen.");
         }
 
+        // Hämtar det högsta budet för den valda auktionen (kan vara null om inga bud finns)
+        Bid? highestBid = _bidService.GetHighestBid(selectedAuction.Id);
+
+        // Kollar om den inloggade användaren redan har lagt bud på den här auktionen
+        bool userHasBid = _bidService.UserHasBid(LoginCheck.CurrentUser.Id, selectedAuction.Id);
+
+        // Skriver ut en tom rad för tydlighet
+        Console.WriteLine();
+
+        // Om det inte finns något bud ännu
+        if (highestBid == null)
+        {
+            // Informerar att det inte finns några bud
+            Console.WriteLine("Det finns inga bud på den här auktionen ännu.");
+            // Visar vilket minsta bud som gäller
+            Console.WriteLine($"Minsta bud är: {selectedAuction.MinimumBid} kr");
+        }
+        else
+        {
+            // Visar nuvarande högsta bud på auktionen
+            Console.WriteLine($"Nuvarande högsta bud är: {highestBid.Amount} kr");
+        }
+
+        // Om användaren har lagt bud tidigare och just nu inte har högsta budet
+        if (userHasBid && highestBid != null && highestBid.UserId != LoginCheck.CurrentUser.Id)
+        {
+            // Informerar användaren om att de har blivit överbjudna
+            Console.WriteLine("OBS! Du har blivit överbjuden på den här auktionen.");
+        }
+        // Om användaren just nu har det högsta budet
+        else if (highestBid != null && highestBid.UserId == LoginCheck.CurrentUser.Id)
+        {
+            // Berättar att användaren redan leder budgivningen
+            Console.WriteLine("Du har redan det högsta budet på den här auktionen.");
+        }
+
     }
 }
