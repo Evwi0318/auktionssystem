@@ -181,10 +181,27 @@ public class UserMenu
         // Hämtar alla användare från UserService
         var allUsers = _userService.GetAllUsers();
 
-        // Loopar igenom listan och skriver ut varje användare
+        // Rubrik för vyn
+        Console.WriteLine("=== ALLA ANVÄNDARE ===");
+
+        // Visar inloggningsstatus under rubriken
+        if (LoginCheck.CurrentUser != null)
+        {
+            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
+        }
+        else
+        {
+            Console.WriteLine("Ej inloggad");
+        }
+        Console.WriteLine();
+
+        // Loopar igenom listan och skriver ut varje användare rad för rad
         foreach (var user in allUsers)
         {
-            Console.WriteLine($"{user.Id} - {user.Username} - {user.Email}");
+            Console.WriteLine($"ID : {user.Id}");
+            Console.WriteLine($"Användarnamn: {user.Username}");
+            Console.WriteLine($"Email : {user.Email}");
+            Console.WriteLine(); // Tom rad mellan användare
         }
 
         Console.WriteLine("Tryck Enter...");
