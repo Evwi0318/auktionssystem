@@ -64,7 +64,8 @@ public class BidMenu
             }
             else if (choice == "2")
             {
-
+                // Anropar metoden som visar budhistorik för en auktion
+                ShowBidHistory();
             }
             else if (choice == "3")
             {
@@ -456,6 +457,14 @@ public class BidMenu
         // Väntar på att användaren trycker Enter innan vi går tillbaka till menyn
         Console.WriteLine("Tryck Enter för att gå tillbaka...");
         Console.ReadLine();
+
+    }
+
+    // Metod som visar budhistorik för en vald auktion
+    private void ShowBidHistory()
+    {
+        // Rensar skärmen så vi får en tydlig vy
+        Console.Clear();
 
     }
 }
