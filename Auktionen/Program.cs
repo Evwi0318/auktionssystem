@@ -42,12 +42,18 @@ class Program
         FollowAuctionRepository followAuctionRepository =
             new FollowAuctionRepository(dbConnection);
 
+        AuctionRepository auctionRepository = new AuctionRepository(dbConnection);
+
         // Skapar service för följa auktioner
         FollowAuctionService followAuctionService =
             new FollowAuctionService(followAuctionRepository);
 
+
+        AuctionService auctionService =
+            new AuctionService(auctionRepository);
+
         // Skapar huvudmenyn och skickar in servicen
-        MainMenu menu = new MainMenu(followAuctionService);
+        MainMenu menu = new MainMenu(followAuctionService, auctionService);
 
         // Startar huvudmenyn
         menu.Show();
