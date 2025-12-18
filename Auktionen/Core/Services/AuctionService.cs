@@ -53,6 +53,28 @@ public class AuctionService
         _auctionRepository.Add(auction);
     }
 
+    // Uppdaterar en auktion i databasen
+    public void UpdateAuction(Auction auction)
+    {
+        // Anropar repositoryt som uppdaterar auktionen i databasen
+        _auctionRepository.Update(auction);
+    }
+
+    // Hämtar alla auktioner som ska stängas (EndDate har passerat men IsClosed är fortfarande false)
+    public List<Auction> GetAuctionsToClose()
+    {
+        // Hämtar alla auktioner
+        List<Auction> allAuctions = _auctionRepository.GetAll();
+        
+        // Filtrerar ut auktioner som ska stängas (EndDate har passerat och IsClosed är false)
+        List<Auction> auctionsToClose = allAuctions
+            .Where(a => !a.IsClosed && a.EndDate <= DateTime.Now)
+            .ToList();
+        
+        // Returnerar listan med auktioner som ska stängas
+        return auctionsToClose;
+    }
+
 
 
 

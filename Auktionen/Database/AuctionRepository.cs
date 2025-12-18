@@ -90,6 +90,21 @@ public class AuctionRepository : IAuctionRepository
         return connection.Query<Auction>(sql, new { UserId = userId }).ToList();
     }
 
+    // Uppdaterar en auktion i databasen
+    public void Update(Auction auction)
+    {
+        // SQL-fråga som uppdaterar en auktion baserat på Id
+        string sql = "UPDATE Auction SET UserId = @UserId, Title = @Title, Description = @Description, " +
+                     "StartDate = @StartDate, EndDate = @EndDate, MinimumBid = @MinimumBid, IsClosed = @IsClosed " +
+                     "WHERE Id = @Id";
+
+        // Öppnar anslutning till databasen
+        using MySqlConnection connection = _dbConnection.GetConnection();
+
+        // Kör SQL-frågan och skickar med auction-objektet
+        connection.Execute(sql, auction);
+    }
+
 
 
 

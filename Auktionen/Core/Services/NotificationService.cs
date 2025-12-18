@@ -66,5 +66,27 @@ public class NotificationService
         // Returnerar antalet notiser
         return count;
     }
+
+    // Metod som skapar en notis när en användare vinner en auktion
+    public void CreateWinNotification(int userId, int auctionId, string auctionTitle, int winningAmount)
+    {
+        // Hämtar användaren för att få användarnamnet
+        var user = _userService.GetById(userId);
+        
+        // Hämtar användarnamnet, eller "Användare" om användaren inte hittas
+        string username = user?.Username ?? "Användare";
+        
+        // Skapar ett Notification-objekt med information om att användaren vunnit auktionen
+        Notification notification = new Notification
+        {
+            UserId = userId,                    // Sätter vilken användare som ska få notisen
+            AuctionId = auctionId,              // Sätter vilken auktion notisen gäller
+            Message = $"Grattis {username}! Du har vunnit auktionen {auctionTitle} Id:{auctionId} med budet {winningAmount} kr!",  // Skapar meddelandet
+            CreatedAt = System.DateTime.Now      // Sätter när notisen skapades till nuvarande tid
+        };
+
+        // Skickar notisen till repositoryt som sparar den i databasen
+        _notificationRepository.Add(notification);
+    }
 }
 

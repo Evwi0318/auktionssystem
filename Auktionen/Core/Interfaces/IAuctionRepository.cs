@@ -16,5 +16,8 @@ public interface IAuctionRepository
     // Hämtar alla auktioner skapade av en viss användare
     List<Auction> GetByUserId(int userId);
 
+    // Uppdaterar en auktion i databasen
+    void Update(Auction auction);
+
 }
 
