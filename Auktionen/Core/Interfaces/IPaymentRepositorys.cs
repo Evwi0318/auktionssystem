@@ -9,5 +9,8 @@ public interface IPaymentRepository
 
     // Hämtar alla betalningar   
     List<Payment> GetAll();
+    
+    // Hämtar alla betalningar för en specifik användare
+    List<Payment> GetByUserId(int userId);
 }
 
