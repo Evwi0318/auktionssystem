@@ -69,7 +69,6 @@ public class BidMenu
             
             Console.WriteLine("1. Lägg bud");
             Console.WriteLine("2. Visa budhistorik för auktion");
-            Console.WriteLine("3. Visa högsta bud");
             Console.WriteLine("0. Tillbaka");
             Console.Write("Välj ett alternativ: ");
 
@@ -85,11 +84,6 @@ public class BidMenu
             {
                 // Anropar metoden som visar budhistorik för en auktion
                 ShowBidHistory();
-            }
-            else if (choice == "3")
-            {
-                // Anropar metoden som visar högsta bud för en auktion
-                ShowHighestBid();
             }
             else if (choice == "0")
             {
@@ -325,167 +319,6 @@ public class BidMenu
     
 
     // Metod som visar högsta budet för en vald auktion
-    private void ShowHighestBid()
-    {
-        // Rensar skärmen så vi får en tydlig vy
-        Console.Clear();
-
-        // Hämtar alla auktioner från databasen
-        List<Auction> allAuctions = _auctionService.GetAllAuctions();
-
-        // Kontrollerar om det finns några auktioner överhuvudtaget
-        if (allAuctions.Count == 0)
-        {
-            // Informerar användaren om att det inte finns några auktioner
-            Console.WriteLine("Det finns inga auktioner i systemet.");
-            // Väntar på Enter innan vi går tillbaka
-            Console.ReadLine();
-            // Avslutar metoden om inga auktioner hittas
-            return;
-        }
-
-        // Skriver ut rubrik för vyn
-        Console.WriteLine("=== VISA HÖGSTA BUD ===");
-
-        // Visar inloggningsstatus under rubriken
-        if (LoginCheck.CurrentUser != null)
-        {
-            // Visar vilket användarnamn som är inloggat
-            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
-        }
-        else
-        {
-            // Visar att ingen är inloggad
-            Console.WriteLine("Ej inloggad");
-        }
-        // Skriver ut en tom rad för att skapa mellanrum
-        Console.WriteLine();
-
-        // Loopar igenom alla auktioner och visar dem snyggt
-        foreach (Auction auction in allAuctions)
-        {
-            // Beräknar skillnaden i dagar mellan slutdatum och nuvarande tid
-            int daysLeft = (int)Math.Ceiling((auction.EndDate - DateTime.Now).TotalDays);
-            // Ser till att vi aldrig visar negativa dagar (om auktionen redan är stängd)
-            if (daysLeft < 0) daysLeft = 0;
-
-            // Skriver ut Id och titel på auktionen
-            Console.WriteLine($"ID: {auction.Id} | {auction.Title}");
-            // Skriver ut beskrivningen av auktionen
-            Console.WriteLine($"Beskrivning | {auction.Description}");
-            // Skriver ut minsta bud som auktionen accepterar
-            Console.WriteLine($"MinstaBud  | {auction.MinimumBid} kr");
-            // Skriver ut när auktionen publicerades
-            Console.WriteLine($"Publicerad | {auction.StartDate:yyyy-MM-dd HH:mm}");
-            // Skriver ut när auktionen slutar och hur många dagar som är kvar
-            Console.WriteLine($"Slutar     | {auction.EndDate:yyyy-MM-dd HH:mm} (Dagar kvar: {daysLeft})");
-            // Skriver ut en tom rad för att separera auktionerna visuellt
-            Console.WriteLine();
-        }
-
-        // Variabel som kommer hålla Id för auktionen användaren vill se högsta bud för
-        int auctionId;
-        // Variabel som kommer hålla referensen till den valda auktionen
-        Auction selectedAuction = null;
-
-        // Loop som körs tills användaren har skrivit in ett giltigt AuctionId
-        while (true)
-        {
-            // Ber användaren skriva in Id för auktionen som de vill se högsta bud för
-            Console.Write("Ange AuctionId att visa högsta bud för: ");
-            // Läser in text från användaren (eller tom sträng om det blir null)
-            string input = Console.ReadLine() ?? string.Empty;
-
-            // Försöker göra om texten till ett heltal
-            if (!int.TryParse(input, out auctionId))
-            {
-                // Om konverteringen misslyckas informerar vi användaren
-                Console.WriteLine("Ogiltigt värde. Skriv in ett heltal för AuctionId.");
-                // Går vidare till nästa varv i loopen
-                continue;
-            }
-
-            // Sätter en bool som markerar om vi hittat en matchande auktion
-            bool found = false;
-
-            // Går igenom alla auktioner
-            foreach (Auction auction in allAuctions)
-            {
-                // Kontrollerar om auktionens Id matchar det som användaren skrev in
-                if (auction.Id == auctionId)
-                {
-                    // Sparar referensen till den valda auktionen
-                    selectedAuction = auction;
-                    // Markerar att vi hittat en auktion
-                    found = true;
-                    // Avbryter loopen eftersom vi inte behöver leta mer
-                    break;
-                }
-            }
-
-            // Om vi hittade en auktion med det Id:t
-            if (found && selectedAuction != null)
-            {
-                // Avbryter while-loopen eftersom vi nu har en giltig auktion
-                break;
-            }
-
-            // Om vi inte hittade någon auktion med det angivna Id:t
-            Console.WriteLine("Det finns ingen auktion med det Id:t. Försök igen.");
-        }
-
-        // Rensar skärmen för att visa resultatet tydligt
-        Console.Clear();
-
-        // Hämtar det högsta budet för den valda auktionen (kan vara null om inga bud finns)
-        Bid? highestBid = _bidService.GetHighestBid(selectedAuction.Id);
-
-        // Skriver ut rubrik för resultatet
-        Console.WriteLine("=== HÖGSTA BUD ===");
-
-        // Visar inloggningsstatus under rubriken
-        if (LoginCheck.CurrentUser != null)
-        {
-            // Visar vilket användarnamn som är inloggat
-            Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
-        }
-        else
-        {
-            // Visar att ingen är inloggad
-            Console.WriteLine("Ej inloggad");
-        }
-        // Skriver ut en tom rad för att skapa mellanrum
-        Console.WriteLine();
-
-        // Skriver ut information om den valda auktionen
-        Console.WriteLine($"Auktion: {selectedAuction.Title}");
-        Console.WriteLine($"Auktion ID: {selectedAuction.Id}");
-        // Skriver ut en tom rad för att separera
-        Console.WriteLine();
-
-        // Om det inte finns något bud ännu
-        if (highestBid == null)
-        {
-            // Informerar att det inte finns några bud
-            Console.WriteLine("Det finns inga bud på den här auktionen ännu.");
-            // Visar vilket minsta bud som gäller
-            Console.WriteLine($"Minsta bud är: {selectedAuction.MinimumBid} kr");
-        }
-        else
-        {
-            // Visar högsta budet snyggt
-            Console.WriteLine($"Högsta bud: {highestBid.Amount} kr");
-            Console.WriteLine($"Bud lades: {highestBid.BidTime:yyyy-MM-dd HH:mm}");
-        }
-
-        // Skriver ut en tom rad för tydlighet
-        Console.WriteLine();
-        // Väntar på att användaren trycker Enter innan vi går tillbaka till menyn
-        Console.WriteLine("Tryck Enter för att gå tillbaka...");
-        Console.ReadLine();
-
-    }
-
     // Metod som visar budhistorik för en vald auktion
     private void ShowBidHistory()
     {
