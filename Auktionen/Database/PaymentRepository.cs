@@ -45,4 +45,14 @@ public class PaymentRepository : IPaymentRepository
 
         return connection.Query<Payment>(sql).ToList();
     }
+
+    // Hämtar alla betalningar för en specifik användare
+    public List<Payment> GetByUserId(int userId)
+    {
+        string sql = "SELECT * FROM Payment WHERE BuyerId = @BuyerId ORDER BY PaidAt DESC";
+
+        using MySqlConnection connection = _db.GetConnection();
+
+        return connection.Query<Payment>(sql, new { BuyerId = userId }).ToList();
+    }
 }
