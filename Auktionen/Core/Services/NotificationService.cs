@@ -88,5 +88,12 @@ public class NotificationService
         // Skickar notisen till repositoryt som sparar den i databasen
         _notificationRepository.Add(notification);
     }
+
+    // Metod som rensar notiser för stängda auktioner
+    public void RemoveNotificationsForClosedAuctions(List<int> closedAuctionIds)
+    {
+        // Anropar repositoryt som tar bort notiser för stängda auktioner
+        _notificationRepository.RemoveNotificationsForClosedAuctions(closedAuctionIds);
+    }
 }
 
