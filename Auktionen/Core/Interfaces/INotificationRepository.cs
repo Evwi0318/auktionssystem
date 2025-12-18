@@ -12,5 +12,8 @@ public interface INotificationRepository
     
     // Räknar antalet notiser för en användare
     int CountByUserId(int userId);
+    
+    // Tar bort alla notiser för stängda auktioner
+    void RemoveNotificationsForClosedAuctions(List<int> closedAuctionIds);
 }
 
