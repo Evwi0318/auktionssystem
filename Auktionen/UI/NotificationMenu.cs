@@ -73,6 +73,9 @@ public class NotificationMenu
         // Kontrollerar om auktioner har stängts och skapar vinnar-notiser
         CheckAndCloseAuctions();
 
+        // Rensar notiser för stängda auktioner
+        CleanupNotificationsForClosedAuctions();
+
         // Hämtar alla notiser för den inloggade användaren (sorterade med nyaste först)
         List<Notification> notifications = _notificationService.GetNotificationsByUserId(LoginCheck.CurrentUser.Id);
 
@@ -130,6 +133,26 @@ public class NotificationMenu
             
             // Uppdaterar auktionen i databasen
             _auctionService.UpdateAuction(auction);
+        }
+    }
+
+    // Metod som rensar notiser för stängda auktioner
+    private void CleanupNotificationsForClosedAuctions()
+    {
+        // Hämtar alla auktioner
+        List<Auction> allAuctions = _auctionService.GetAllAuctions();
+        
+        // Filtrerar ut stängda auktioner
+        List<int> closedAuctionIds = allAuctions
+            .Where(a => a.IsClosed)
+            .Select(a => a.Id)
+            .ToList();
+        
+        // Om det finns stängda auktioner, rensa notiser för dem
+        if (closedAuctionIds.Count > 0)
+        {
+            // Rensar notiser för alla stängda auktioner
+            _notificationService.RemoveNotificationsForClosedAuctions(closedAuctionIds);
         }
     }
 }
