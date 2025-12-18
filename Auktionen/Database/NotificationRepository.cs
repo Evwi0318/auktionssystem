@@ -65,5 +65,24 @@ public class NotificationRepository : INotificationRepository
         // Kör SQL-frågan och returnerar antalet som ett heltal
         return connection.ExecuteScalar<int>(sql, new { UserId = userId });
     }
+
+    // Tar bort alla notiser för stängda auktioner
+    public void RemoveNotificationsForClosedAuctions(List<int> closedAuctionIds)
+    {
+        // Om det inte finns några stängda auktioner, gör ingenting
+        if (closedAuctionIds == null || closedAuctionIds.Count == 0)
+        {
+            return;
+        }
+
+        // SQL-fråga som tar bort notiser för stängda auktioner
+        string sql = "DELETE FROM Notification WHERE AuctionId IN @AuctionIds";
+
+        // Öppnar anslutning till databasen
+        using MySqlConnection connection = _db.GetConnection();
+
+        // Kör SQL-frågan med listan av stängda auktion-ids
+        connection.Execute(sql, new { AuctionIds = closedAuctionIds });
+    }
 }
 
