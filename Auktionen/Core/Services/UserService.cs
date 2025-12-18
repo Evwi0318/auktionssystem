@@ -1,21 +1,32 @@
+using System;
+using System.Collections.Generic;
 
-// Service som innehåller regler för användare
 public class UserService
 {
-    // Repository för att prata med databasen
     private readonly IUserRepository _userRepository;
 
-    // Konstruktorn tar emot ett repository så vi kan använda det i metoderna
     public UserService(IUserRepository userRepository)
     {
         _userRepository = userRepository;
     }
 
-    // Metod för att skapa en ny användare
     public void Register(string username, string password, string email)
     {
-        // Skapar ett User-objekt
-        var user = new User
+        if (string.IsNullOrWhiteSpace(username))
+            throw new ArgumentException("Användarnamn får inte vara tomt.");
+
+        if (string.IsNullOrWhiteSpace(password))
+            throw new ArgumentException("Lösenord får inte vara tomt.");
+
+        if (string.IsNullOrWhiteSpace(email))
+            throw new ArgumentException("E-post får inte vara tom.");
+
+        User? existingUser = _userRepository.GetByUsername(username);
+
+        if (existingUser != null)
+            throw new InvalidOperationException("Användarnamnet är redan upptaget.");
+
+        User user = new User
         {
             Username = username,
             Password = password,
@@ -23,41 +34,43 @@ public class UserService
             CreatedAt = DateTime.Now
         };
 
-        // Skickar user objektet till databasen
         _userRepository.Add(user);
     }
 
-    // Metod för att logga in användare
-    public User? Login(string username, string password)
+    public User Login(string username, string password)
     {
-        // Hämtar användare från databasen baserat på username
-        var user = _userRepository.GetByUsername(username);
+        if (string.IsNullOrWhiteSpace(username))
+            throw new ArgumentException("Användarnamn krävs.");
 
-        // Om användaren inte finns returnera null
+        if (string.IsNullOrWhiteSpace(password))
+            throw new ArgumentException("Lösenord krävs.");
+
+        User? user = _userRepository.GetByUsername(username);
+
         if (user == null)
-            return null;
+            throw new InvalidOperationException("Fel användarnamn eller lösenord.");
 
-        // Om lösenordet inte matchar  returnera null
         if (user.Password != password)
-            return null;
+            throw new InvalidOperationException("Fel användarnamn eller lösenord.");
 
-        // Annars har vi lyckats logga in
         return user;
     }
 
-
-    // Metod för att hämta alla användare
     public List<User> GetAllUsers()
     {
         return _userRepository.GetAll();
     }
 
-    // Metod för att hämta en användare genom Id
-    public User? GetById(int id)
+    public User GetById(int userId)
     {
-        // Anropar repositoryt som hämtar användaren från databasen
-        return _userRepository.GetById(id);
+        if (userId <= 0)
+            throw new ArgumentException("Ogiltigt användar-ID.");
+
+        User? user = _userRepository.GetById(userId);
+
+        if (user == null)
+            throw new InvalidOperationException("Användaren hittades inte.");
+
+        return user;
     }
-
-
 }
