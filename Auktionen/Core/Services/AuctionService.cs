@@ -65,15 +65,32 @@ public class AuctionService
     {
         // Hämtar alla auktioner
         List<Auction> allAuctions = _auctionRepository.GetAll();
-        
-        // Filtrerar ut auktioner som ska stängas (EndDate har passerat och IsClosed är false)
-        List<Auction> auctionsToClose = allAuctions
-            .Where(a => !a.IsClosed && a.EndDate <= DateTime.Now)
-            .ToList();
-        
+
+        // Skapar en tom lista där vi ska spara auktioner som ska stängas
+        List<Auction> auctionsToClose = new List<Auction>();
+
+        // Går igenom varje auktion i listan
+        foreach (Auction auction in allAuctions)
+        {
+            // Kontrollerar om auktionen INTE är stängd (IsClosed är false)
+            bool isNotClosed = !auction.IsClosed;
+            
+            // Kontrollerar om auktionens slutdatum har passerat (är mindre än eller lika med nuvarande tid)
+            bool hasEnded = auction.EndDate <= DateTime.Now;
+            
+            // Om auktionen INTE är stängd OCH har passerat sitt slutdatum
+            if (isNotClosed && hasEnded)
+            {
+                // Lägger till auktionen i listan med auktioner som ska stängas
+                auctionsToClose.Add(auction);
+            }
+        }
+
         // Returnerar listan med auktioner som ska stängas
         return auctionsToClose;
     }
+
+
 
 
 
