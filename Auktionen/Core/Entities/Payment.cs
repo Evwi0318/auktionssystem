@@ -8,6 +8,7 @@ public class Payment
     // amount ska vara redundant (högsta budet vinner och betalar den summan som vann)
     public int Amount { get; set; }
     public DateTime PaidAt { get; set; }
+    public bool IsPaid { get; set; }
 
 }
 
