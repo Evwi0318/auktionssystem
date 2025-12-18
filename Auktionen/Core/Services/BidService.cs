@@ -55,8 +55,8 @@ public class BidService
                 // Hämtar auktionen för att få titeln
                 Auction? auction = _auctionService.GetAuctionById(auctionId);
                 
-                // Om auktionen hittades
-                if (auction != null)
+                // Om auktionen hittades och auktionen är aktiv (inte stängd)
+                if (auction != null && !auction.IsClosed)
                 {
                     // Hittar det tidigare högsta beloppet (innan det nya budet)
                     int previousHighestAmount = previousHighestBid.Amount;
@@ -68,7 +68,7 @@ public class BidService
                         .Distinct()
                         .ToList();
                     
-                    // Skapar notiser för alla användare som blev överbudade
+                    // Skapar notiser för alla användare som blev överbudade (endast om auktionen är aktiv)
                     foreach (int outbidUserId in outbidUserIds)
                     {
                         // Skapar en notis för varje användare som blev överbudad
