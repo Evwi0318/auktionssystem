@@ -22,6 +22,8 @@ public class FollowAuctionMenu
 
 
 
+
+
     // Visar menyn i en loop
     public void Show()
     {
@@ -29,7 +31,7 @@ public class FollowAuctionMenu
         {
             Console.Clear(); // Rensar skärmen
             Console.WriteLine("=== FÖLJ AUKTIONER ===");
-            
+
             // Visar inloggningsstatus under rubriken
             if (LoginCheck.CurrentUser != null)
             {
@@ -40,7 +42,7 @@ public class FollowAuctionMenu
                 Console.WriteLine("Ej inloggad");
             }
             Console.WriteLine();
-            
+
             Console.WriteLine("1. Följ en auktion");
             Console.WriteLine("2. Visa mina följda auktioner");
             Console.WriteLine("0. Tillbaka");
@@ -72,6 +74,9 @@ public class FollowAuctionMenu
 
 
 
+
+
+
     // Metod för att följa en auktion
     private void FollowAuction()
     {
@@ -99,7 +104,7 @@ public class FollowAuctionMenu
 
         // Visar alla aktiva auktioner
         Console.WriteLine("=== AKTIVA AUKTIONER ===");
-        
+
         // Visar inloggningsstatus under rubriken
         if (LoginCheck.CurrentUser != null)
         {
@@ -110,7 +115,7 @@ public class FollowAuctionMenu
             Console.WriteLine("Ej inloggad");
         }
         Console.WriteLine();
-        
+
         foreach (Auction auction in activeAuctions)
         {
             // Räknar ut hur många dagar som är kvar tills auktionen slutar
@@ -152,6 +157,9 @@ public class FollowAuctionMenu
     }
 
 
+
+
+
     // Metod för att visa alla auktioner som den inloggade användaren följer
     private void ShowFollowedAuctions()
     {
@@ -178,9 +186,9 @@ public class FollowAuctionMenu
         // Hämtar alla auktioner så vi kan matcha mot AuctionId i FollowAuction
         List<Auction> allAuctions = _auctionService.GetAllAuctions();
 
-       Console.Clear();
+        Console.Clear();
         Console.WriteLine("=== DINA FÖLJDA AUKTIONER ===");
-        
+
         // Visar inloggningsstatus under rubriken
         if (LoginCheck.CurrentUser != null)
         {
