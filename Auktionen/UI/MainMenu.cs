@@ -1,37 +1,29 @@
 using System;
 
-// Klass som visar huvudmenyn för användaren
 public class MainMenu
 {
-    // Service för att följa auktioner
     private readonly FollowAuctionService _followAuctionService;
 
     private readonly AuctionService _auctionService;
 
-    // Service för att hantera notiser
     private readonly NotificationService? _notificationService;
 
-    // Konstruktor för MainMenu
     public MainMenu(FollowAuctionService followAuctionService, AuctionService auctionService, NotificationService? notificationService = null)
     {
         _followAuctionService = followAuctionService;
 
-        // Sparar AuctionService
         _auctionService = auctionService;
         
-        // Sparar NotificationService om det finns
         _notificationService = notificationService;
     }
 
-    // Visar menyn i en loop så användaren kan välja flera saker
     public void Show()
     {
         while (true)
         {
-            Console.Clear();  // Rensar skärmen
+            Console.Clear();
             Console.WriteLine("=== AUKTIONEN ===");
             
-            // Visar inloggningsstatus under rubriken
             if (LoginCheck.CurrentUser != null)
             {
                 Console.WriteLine($"Inloggad som: {LoginCheck.CurrentUser.Username}");
@@ -42,16 +34,12 @@ public class MainMenu
             }
             Console.WriteLine();
             
-            // Visar antal notiser om användaren är inloggad
             if (LoginCheck.CurrentUser != null && _notificationService != null)
             {
-                // Räknar antalet notiser för den inloggade användaren
                 int notificationCount = _notificationService.GetNotificationCount(LoginCheck.CurrentUser.Id);
                 
-                // Om det finns notiser, visa antalet
                 if (notificationCount > 0)
                 {
-                    // Skriver ut antalet notiser
                     Console.WriteLine($"N. NOTISER ({notificationCount})");
                 }
             }
@@ -64,13 +52,10 @@ public class MainMenu
             Console.WriteLine("0. Avsluta");
             Console.Write("Välj ett alternativ: ");
 
-            // Läser användarens val, om användaren bara trycker Enter får vi en tom sträng
-            string choice = Console.ReadLine() ?? string.Empty;  // Läser användarens val
+            string choice = Console.ReadLine() ?? string.Empty;
 
-            // Kontrollerar om användaren valde notiser (N eller n)
             if ((choice.ToLower() == "n") && LoginCheck.CurrentUser != null)
             {
-                // Öppnar NotificationMenu
                 NotificationMenu notificationMenu = new NotificationMenu();
                 notificationMenu.Show();
             }
