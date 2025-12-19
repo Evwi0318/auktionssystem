@@ -1,6 +1,6 @@
+using System;
 using System.Collections.Generic;
 
-// Service för att följa auktioner
 public class FollowAuctionService
 {
     private readonly IFollowAuctionRepository _followAuctionRepository;
@@ -10,20 +10,22 @@ public class FollowAuctionService
         _followAuctionRepository = followAuctionRepository;
     }
 
-
-    // Följer en auktion (sparar UserId + AuctionId)
     public void FollowAuction(int userId, int auctionId)
     {
+        if (userId <= 0)
+            throw new ArgumentException("Ogiltig användare.");
+
+        if (auctionId <= 0)
+            throw new ArgumentException("Ogiltigt auktion-ID.");
+
         _followAuctionRepository.Follow(userId, auctionId);
     }
 
-
-    // Hämtar alla poster där en användare följer auktioner
-    // (Används av menyn för att kunna visa vilka auktioner en användare följer)
     public List<FollowAuction> GetFollowedAuctionsForUser(int userId)
     {
+        if (userId <= 0)
+            throw new ArgumentException("Ogiltig användare.");
+
         return _followAuctionRepository.GetFollowedAuctions(userId);
     }
-
-
 }
