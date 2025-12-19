@@ -51,8 +51,7 @@ public class AuctionMenu
 
         try
         {
-            List<Auction> auctions =
-                _auctionService.GetAllAuctions();
+            List<Auction> auctions = _auctionService.GetAllAuctions();
 
             foreach (Auction auction in auctions)
             {
@@ -81,8 +80,7 @@ public class AuctionMenu
 
         try
         {
-            List<Auction> auctions =
-                _auctionService.GetActiveAuctions();
+            List<Auction> auctions = _auctionService.GetActiveAuctions();
 
             foreach (Auction auction in auctions)
             {
@@ -109,12 +107,16 @@ public class AuctionMenu
     {
         Console.Clear();
 
+        if (LoginCheck.CurrentUser == null)
+        {
+            Console.WriteLine("Du måste vara inloggad.");
+            Console.ReadLine();
+            return;
+        }
+
         try
         {
-            List<Auction> auctions =
-                _auctionService.GetAuctionsCreatedByUser(
-                    LoginCheck.CurrentUser.Id
-                );
+            List<Auction> auctions = _auctionService.GetAuctionsCreatedByUser(LoginCheck.CurrentUser.Id);
 
             foreach (Auction auction in auctions)
             {
@@ -141,6 +143,13 @@ public class AuctionMenu
     {
         Console.Clear();
 
+        if (LoginCheck.CurrentUser == null)
+        {
+            Console.WriteLine("Du måste vara inloggad.");
+            Console.ReadLine();
+            return;
+        }
+
         try
         {
             Console.Write("Titel: ");
@@ -152,12 +161,7 @@ public class AuctionMenu
             Console.Write("Minimibud: ");
             int minimumBid = int.Parse(Console.ReadLine() ?? "0");
 
-            _auctionService.CreateAuction(
-                LoginCheck.CurrentUser.Id,
-                title,
-                description,
-                minimumBid
-            );
+            _auctionService.CreateAuction(LoginCheck.CurrentUser.Id, title, description, minimumBid);
 
             Console.WriteLine("Auktion skapad.");
         }
