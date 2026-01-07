@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+// Service som innehåller regler för betalningar
 public class PaymentService
 {
     private readonly IPaymentRepository _paymentRepository;
